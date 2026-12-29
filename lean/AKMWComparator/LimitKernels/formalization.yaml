@@ -1,0 +1,498 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Limiting kernels, weighted approximation and Janossy densities for planar Coulomb gases"
+  description: >-
+    A Lean 4 formalization, with Mathlib and Tau Ceti, of assertions that the paper "Strip universality at cusps
+    and double points of planar Coulomb gases" by M. Rosenzweig makes in the text and inside the proofs of
+    Sections 2 to 4. The paper proves that the two-dimensional Coulomb gas at inverse temperature two, rescaled
+    near a boundary point where the droplet looks like a strip, converges to a determinantal process with an
+    explicit kernel. The configuration contains formulas for this kernel outside the strip, with the behavior
+    near zero of the amplitude that enters them for lambda = 0, the equation that the partial Fourier transform
+    of a limiting function satisfies as a distribution, a proof of Hoermander's estimate that passes from smooth
+    weights to a general subharmonic weight, the steps of the weighted polynomial approximation, the reproducing
+    property of the rescaled kernels, an identity between the derivatives of a kernel and those of its diagonal,
+    the joint density of the rescaled particles as a determinant, and the construction of the limit law on a
+    bounded set from its Janossy densities, with convergence in total variation. The results are of interest for
+    work on scaling limits of determinantal processes in the plane, on weighted spaces of entire functions, and
+    on formal proofs in complex analysis and probability. Several of them, such as the estimate of Hoermander
+    and the construction from Janossy densities, are stated for general weights or processes. The numbered
+    results themselves are in two other configurations of the same project; the estimate of Lemma 4.1 is proved
+    here a second time.
+  authors:
+    - "Matthew Rosenzweig"
+  responsible_maintainers:
+    - "Matthew Rosenzweig"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.PR", "math.CV", "math-ph"]
+  msc2020: ["60G55", "60B20", "30H20", "32W05"]
+
+sources:
+  - title: "Strip universality at cusps and double points of planar Coulomb gases"
+    authors:
+      - "Matthew Rosenzweig"
+    type: "paper"
+    location: "Hexagon 2612.10541, version 1; paper/pdf/2612.10541v1.pdf and paper/tex/AKMW_Hexagon.tex in this repository"
+    relationship: "formalizes"
+    note: >-
+      Line numbers refer to paper/tex/AKMW_Final.tex, the text that was formalized. It has the same mathematical
+      text as the published version, see paper/README.md. The title page says that the author directed the work and
+      that OpenAI's Astra-6.3 wrote the paper. The differences between the formal statements and proofs and the
+      printed ones are listed in docs/ERRATA-AND-DEVIATIONS.md.
+    license: "HEX NOAI 1.0 on Hexagon (https://hexagonmath.org/licenses/nonexclusive-distrib-no-ai-training/1.0/), with an additional permission for the Palomar registry, see paper/README.md; not covered by the Apache-2.0 license of the code (proposed, not in force)"
+    author_endorsement: "participated"
+  - title: "Scaling limits of random normal matrix processes at singular boundary points"
+    authors:
+      - "Yacin Ameur"
+      - "Nam-Gyu Kang"
+      - "Nikolai Makarov"
+      - "Aron Wennman"
+    type: "paper"
+    location: "arXiv:1510.08723v3 (J. Funct. Anal. 278 (2020), 108340)"
+    relationship: "background"
+    note: >-
+      Context only: Theorem 1.1 of the formalized paper, which is in another configuration, proves conjectures
+      stated in this paper. Nothing from it is used here, and its authors were not involved.
+    license: "not included in this repository"
+
+status:
+  scope: >-
+    Complete for the 39 theorems of this configuration. The count refers to the library and the Solution; in the
+    Challenge every proof is replaced by `sorry` on purpose.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "AKMW.Fourier.eJ_convex"
+      file: "lean/AKMW/Lib/Fourier/Printed.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LimitKernels/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.Fourier.convexOn_J"
+      file: "lean/AKMW/Lib/Fourier/Printed.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LimitKernels/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.Fourier.J_zero_exponent_right"
+      file: "lean/AKMW/Lib/Fourier/Endpoint.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LimitKernels/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.Fourier.J_zero_exponent_left"
+      file: "lean/AKMW/Lib/Fourier/Endpoint.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LimitKernels/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.Fourier.exists_integral_rgam_le_ratio"
+      file: "lean/AKMW/Lib/Fourier/Printed.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LimitKernels/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.Fourier.exists_amplitude_le"
+      file: "lean/AKMW/Lib/Fourier/Printed.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LimitKernels/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.Fourier.ampH_zero_le"
+      file: "lean/AKMW/Lib/Fourier/Endpoint.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LimitKernels/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.Fourier.exists_ampH_zero_inv_sub_le"
+      file: "lean/AKMW/Lib/Fourier/Endpoint.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LimitKernels/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.Fourier.tendsto_ampH_zero_div"
+      file: "lean/AKMW/Lib/Fourier/Endpoint.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LimitKernels/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.Fourier.four_mul_Kker_right_eq"
+      file: "lean/AKMW/Lib/Fourier/TailIntegral.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LimitKernels/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.Fourier.four_mul_sq_Kker_zero_right_eq"
+      file: "lean/AKMW/Lib/Fourier/TailIntegral.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LimitKernels/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.Fourier.integral_Kker_self_eq_integral_freq"
+      file: "lean/AKMW/Lib/Fourier/TailIntegral.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LimitKernels/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.Fourier.isComplete_transform_image"
+      file: "lean/AKMW/Lib/Fourier/Printed.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LimitKernels/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.Fourier.lintegral_transform_steps"
+      file: "lean/AKMW/Lib/Fourier/PrintedSteps.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LimitKernels/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.Fourier.norm_gfun_le"
+      file: "lean/AKMW/Lib/Fourier/PrintedSteps.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LimitKernels/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.Fourier.exists_continuous_tempered"
+      file: "lean/AKMW/Lib/Fourier/Equation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LimitKernels/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.Fourier.hasDerivAt_partial_fourier"
+      file: "lean/AKMW/Lib/Fourier/Equation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LimitKernels/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.Fourier.hasDerivAt_exp_mul_partial_fourier"
+      file: "lean/AKMW/Lib/Fourier/Equation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LimitKernels/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.Fourier.lintegral_lines_eq"
+      file: "lean/AKMW/Lib/Fourier/Lines.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LimitKernels/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.Fourier.lintegral_lines_le"
+      file: "lean/AKMW/Lib/Fourier/Lines.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LimitKernels/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.Fourier.ae_partial_fourier_memLp"
+      file: "lean/AKMW/Lib/Fourier/Lines.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LimitKernels/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.Fourier.exists_locally_sq_integrable_spectrum"
+      file: "lean/AKMW/Lib/Fourier/Printed.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LimitKernels/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.Dbar.hormander_printed"
+      file: "lean/AKMW/Lib/Dbar/PrintedGeneral.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LimitKernels/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.Dbar.lintegral_remark_lt_top"
+      file: "lean/AKMW/Lib/Dbar/Remark.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LimitKernels/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.Dbar.degree_constraint_lost"
+      file: "lean/AKMW/Lib/Dbar/Remark.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LimitKernels/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.Dbar.isSubharmonic_PsiN"
+      file: "lean/AKMW/Lib/Dbar/SubharmonicRep.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LimitKernels/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.Dbar.exists_abs_hatQ_chart_sub_le"
+      file: "lean/AKMW/Lib/Dbar/PrintedAsymptotics.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LimitKernels/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.Dbar.power_series_argument"
+      file: "lean/AKMW/Lib/Dbar/Coeff.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LimitKernels/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.Dbar.transfer_display_along"
+      file: "lean/AKMW/Lib/Dbar/PrintedSteps.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LimitKernels/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.Dbar.solution_display_along"
+      file: "lean/AKMW/Lib/Dbar/PrintedSteps.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LimitKernels/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.Assembly.exists_LN_eq_pull"
+      file: "lean/AKMW/Lib/Assembly/KernelPrinted.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LimitKernels/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.Assembly.integral_LN_mul_pull"
+      file: "lean/AKMW/Lib/Assembly/KernelPrinted.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LimitKernels/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.Assembly.dz_dbar_diag"
+      file: "lean/AKMW/Lib/Assembly/PolarizePrinted.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LimitKernels/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.Processes.exists_orthonormalBasis_pull"
+      file: "lean/AKMW/Lib/Processes/FrameBasis.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LimitKernels/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.Processes.map_gibbs_eq_withDensity"
+      file: "lean/AKMW/Lib/Processes/JointDensity.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LimitKernels/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.Processes.map_gibbs_eq_withDensity_detK"
+      file: "lean/AKMW/Lib/Processes/JointDensity.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LimitKernels/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.Processes.norm_det_pull_sq"
+      file: "lean/AKMW/Lib/Processes/JointDensity.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LimitKernels/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.Processes.DensityLimit.exists_janossy_law"
+      file: "lean/AKMW/Lib/Processes/JanossyTV.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LimitKernels/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.Processes.DensityLimit.existsUnique_process"
+      file: "lean/AKMW/Lib/Processes/ConsistentLaws.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LimitKernels/comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "claude-opus-5-6"
+      framework: "Claude Code, directed by Matthew Rosenzweig."
+      tool_setup: >-
+        Lean 4.37.0, Tau Ceti v4.37.0 and the Mathlib revision which it uses. The statements of this
+        configuration were compared with the paper by agents that had not written them. The author approved the
+        definitions that they share with the 89 main theorems, but neither these statements nor their further
+        definitions one by one.
+      cost:
+        spend_usd: "not separately tracked (subscription-based usage)"
+        hardware: "one shared Linux machine with 6 cores and 31 GB of memory"
+  notes: >-
+    The Lean code and the documentation were written by the listed model. The paper was written by OpenAI's
+    Astra-6.3 under the direction of the author, as its title page says. Every proof is checked by the Lean
+    kernel.
+
+fidelity:
+  divergences: >-
+    See docs/ERRATA-AND-DEVIATIONS.md. No numbered result of the paper was changed or weakened. One sentence of
+    the text (lines 893-894) is formalized in the reading that the author has clarified. Apart from the second
+    proof of the estimate of Lemma 4.1, the theorems of this configuration are assertions of the text without a
+    number of their own. Constants that the text calls C are quantified explicitly.
+
+review:
+  status: "ai-reviewed"
+  notes: >-
+    The statements were compared with the paper by AI agents that had not written them. This is not external peer
+    review.
+
+alignment:
+  namespace: "AKMW"
+  correspondence_table: "docs/COVERAGE.md"
+  statements:
+    - source: "text and proofs, line 1342"
+      lean: "AKMW.Fourier.eJ_convex"
+      module: "AKMW.Lib.Fourier.Printed"
+      status: "proved"
+    - source: "text and proofs, line 1342"
+      lean: "AKMW.Fourier.convexOn_J"
+      module: "AKMW.Lib.Fourier.Printed"
+      status: "proved"
+    - source: "text and proofs, lines 497-498"
+      lean: "AKMW.Fourier.J_zero_exponent_right"
+      module: "AKMW.Lib.Fourier.Endpoint"
+      status: "proved"
+    - source: "text and proofs, lines 498-499"
+      lean: "AKMW.Fourier.J_zero_exponent_left"
+      module: "AKMW.Lib.Fourier.Endpoint"
+      status: "proved"
+    - source: "text and proofs, lines 549-552"
+      lean: "AKMW.Fourier.exists_integral_rgam_le_ratio"
+      module: "AKMW.Lib.Fourier.Printed"
+      status: "proved"
+    - source: "text and proofs, line 817"
+      lean: "AKMW.Fourier.exists_amplitude_le"
+      module: "AKMW.Lib.Fourier.Printed"
+      status: "proved"
+    - source: "text and proofs, line 834"
+      lean: "AKMW.Fourier.ampH_zero_le"
+      module: "AKMW.Lib.Fourier.Endpoint"
+      status: "proved"
+    - source: "text and proofs, line 830"
+      lean: "AKMW.Fourier.exists_ampH_zero_inv_sub_le"
+      module: "AKMW.Lib.Fourier.Endpoint"
+      status: "proved"
+    - source: "text and proofs, line 835"
+      lean: "AKMW.Fourier.tendsto_ampH_zero_div"
+      module: "AKMW.Lib.Fourier.Endpoint"
+      status: "proved"
+    - source: "text and proofs, lines 820-822"
+      lean: "AKMW.Fourier.four_mul_Kker_right_eq"
+      module: "AKMW.Lib.Fourier.TailIntegral"
+      status: "proved"
+    - source: "text and proofs, lines 837-838"
+      lean: "AKMW.Fourier.four_mul_sq_Kker_zero_right_eq"
+      module: "AKMW.Lib.Fourier.TailIntegral"
+      status: "proved"
+    - source: "text and proofs, lines 841-845"
+      lean: "AKMW.Fourier.integral_Kker_self_eq_integral_freq"
+      module: "AKMW.Lib.Fourier.TailIntegral"
+      status: "proved"
+    - source: "text and proofs, line 1251"
+      lean: "AKMW.Fourier.isComplete_transform_image"
+      module: "AKMW.Lib.Fourier.Printed"
+      status: "proved"
+    - source: "text and proofs, lines 1272-1279"
+      lean: "AKMW.Fourier.lintegral_transform_steps"
+      module: "AKMW.Lib.Fourier.PrintedSteps"
+      status: "proved"
+    - source: "text and proofs, lines 1288-1290"
+      lean: "AKMW.Fourier.norm_gfun_le"
+      module: "AKMW.Lib.Fourier.PrintedSteps"
+      status: "proved"
+    - source: "text and proofs, lines 1291-1292"
+      lean: "AKMW.Fourier.exists_continuous_tempered"
+      module: "AKMW.Lib.Fourier.Equation"
+      status: "proved"
+    - source: "text and proofs, lines 1292-1294"
+      lean: "AKMW.Fourier.hasDerivAt_partial_fourier"
+      module: "AKMW.Lib.Fourier.Equation"
+      status: "proved"
+    - source: "text and proofs, lines 1294-1296"
+      lean: "AKMW.Fourier.hasDerivAt_exp_mul_partial_fourier"
+      module: "AKMW.Lib.Fourier.Equation"
+      status: "proved"
+    - source: "text and proofs, lines 1300-1304"
+      lean: "AKMW.Fourier.lintegral_lines_eq"
+      module: "AKMW.Lib.Fourier.Lines"
+      status: "proved"
+    - source: "text and proofs, lines 1300-1304"
+      lean: "AKMW.Fourier.lintegral_lines_le"
+      module: "AKMW.Lib.Fourier.Lines"
+      status: "proved"
+    - source: "text and proofs, line 1305"
+      lean: "AKMW.Fourier.ae_partial_fourier_memLp"
+      module: "AKMW.Lib.Fourier.Lines"
+      status: "proved"
+    - source: "text and proofs, lines 1300-1308"
+      lean: "AKMW.Fourier.exists_locally_sq_integrable_spectrum"
+      module: "AKMW.Lib.Fourier.Printed"
+      status: "proved"
+    - source: "text and proofs, lines 1386-1430"
+      lean: "AKMW.Dbar.hormander_printed"
+      module: "AKMW.Lib.Dbar.PrintedGeneral"
+      status: "proved"
+    - source: "text and proofs, lines 1452-1455"
+      lean: "AKMW.Dbar.lintegral_remark_lt_top"
+      module: "AKMW.Lib.Dbar.Remark"
+      status: "proved"
+    - source: "text and proofs, lines 1452-1455"
+      lean: "AKMW.Dbar.degree_constraint_lost"
+      module: "AKMW.Lib.Dbar.Remark"
+      status: "proved"
+    - source: "text and proofs, line 1481"
+      lean: "AKMW.Dbar.isSubharmonic_PsiN"
+      module: "AKMW.Lib.Dbar.SubharmonicRep"
+      status: "proved"
+    - source: "text and proofs, line 1534"
+      lean: "AKMW.Dbar.exists_abs_hatQ_chart_sub_le"
+      module: "AKMW.Lib.Dbar.PrintedAsymptotics"
+      status: "proved"
+    - source: "text and proofs, lines 1530-1542"
+      lean: "AKMW.Dbar.power_series_argument"
+      module: "AKMW.Lib.Dbar.Coeff"
+      status: "proved"
+    - source: "text and proofs, lines 1475-1477, 1497-1502"
+      lean: "AKMW.Dbar.transfer_display_along"
+      module: "AKMW.Lib.Dbar.PrintedSteps"
+      status: "proved"
+    - source: "text and proofs, lines 1521-1526, 1530-1533"
+      lean: "AKMW.Dbar.solution_display_along"
+      module: "AKMW.Lib.Dbar.PrintedSteps"
+      status: "proved"
+    - source: "text and proofs, line 1355"
+      lean: "AKMW.Assembly.exists_LN_eq_pull"
+      module: "AKMW.Lib.Assembly.KernelPrinted"
+      status: "proved"
+    - source: "text and proofs, line 1355"
+      lean: "AKMW.Assembly.integral_LN_mul_pull"
+      module: "AKMW.Lib.Assembly.KernelPrinted"
+      status: "proved"
+    - source: "text and proofs, lines 1597-1601"
+      lean: "AKMW.Assembly.dz_dbar_diag"
+      module: "AKMW.Lib.Assembly.PolarizePrinted"
+      status: "proved"
+    - source: "text and proofs, lines 1613-1617"
+      lean: "AKMW.Processes.exists_orthonormalBasis_pull"
+      module: "AKMW.Lib.Processes.FrameBasis"
+      status: "proved"
+    - source: "text and proofs, lines 1618-1624"
+      lean: "AKMW.Processes.map_gibbs_eq_withDensity"
+      module: "AKMW.Lib.Processes.JointDensity"
+      status: "proved"
+    - source: "text and proofs, lines 1618-1624"
+      lean: "AKMW.Processes.map_gibbs_eq_withDensity_detK"
+      module: "AKMW.Lib.Processes.JointDensity"
+      status: "proved"
+    - source: "text and proofs, lines 1621-1624"
+      lean: "AKMW.Processes.norm_det_pull_sq"
+      module: "AKMW.Lib.Processes.JointDensity"
+      status: "proved"
+    - source: "text and proofs, lines 1671-1674"
+      lean: "AKMW.Processes.DensityLimit.exists_janossy_law"
+      module: "AKMW.Lib.Processes.JanossyTV"
+      status: "proved"
+    - source: "text and proofs, lines 1676-1677"
+      lean: "AKMW.Processes.DensityLimit.existsUnique_process"
+      module: "AKMW.Lib.Processes.ConsistentLaws"
+      status: "proved"
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib and Tau Ceti.

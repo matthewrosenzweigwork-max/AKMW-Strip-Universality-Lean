@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite it as below, together with the paper."
+title: "Strip universality at cusps and double points of planar Coulomb gases: a Lean 4 formalization"
+abstract: >-
+  A Lean 4 formalization, with Mathlib and Tau Ceti, of M. Rosenzweig, "Strip universality at cusps and double
+  points of planar Coulomb gases": all numbered results and further claims made in the text and in the proofs. The
+  formal proofs use only the standard axioms.
+type: software
+authors:
+  - family-names: Rosenzweig
+    given-names: Matthew
+    affiliation: "Carnegie Mellon University"
+repository-code: "https://github.com/matthewrosenzweigwork-max/AKMW-Strip-Universality-Lean"
+keywords:
+  - Lean
+  - mathlib
+  - formal verification
+  - Coulomb gas
+  - random normal matrices
+  - determinantal point process
+  - universality
+license: Apache-2.0
+references:
+  - type: article
+    title: "Strip universality at cusps and double points of planar Coulomb gases"
+    authors:
+      - family-names: Rosenzweig
+        given-names: Matthew
+    year: 2026
+    notes: "Hexagon 2612.10541, version 1"

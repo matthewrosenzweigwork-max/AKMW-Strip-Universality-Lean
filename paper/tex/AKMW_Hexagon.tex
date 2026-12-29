@@ -1,0 +1,1817 @@
+\documentclass[11pt,letterpaper,leqno]{amsart}
+
+\usepackage{amssymb,amsmath,amsthm,amsfonts,mathtools}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\newcommand{\DoNotLoadEpstopdf}{}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=magenta,linkcolor=blue,citecolor=magenta,
+  pdftitle={Strip universality at cusps and double points of planar Coulomb gases},
+  pdfauthor={Matthew Rosenzweig}]{hyperref}
+\usepackage[capitalise]{cleveref}
+
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\Crefname{thm}{Theorem}{Theorems}
+\Crefname{lem}{Lemma}{Lemmas}
+\Crefname{prop}{Proposition}{Propositions}
+\Crefname{cor}{Corollary}{Corollaries}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\defeq}{\coloneqq}
+\newcommand{\dd}{\,d}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cD}{\mathcal D}
+
+\newcommand{\cK}{\mathcal K}
+\newcommand{\bp}{\bar\partial}
+\newcommand{\ph}{\widehat Q}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{\mbox{arXiv:#1}}}
+\newcommand{\loc}{\mathrm{loc}}
+
+\newcommand{\dA}{\,dA}
+
+\allowdisplaybreaks[2]
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\title[Strip universality at cusps and double points]{Strip universality at cusps and double points\\ of planar Coulomb gases}
+\author[M. Rosenzweig]{Matthew Rosenzweig}
+\thanks{I am an ``author'' in the armchair sense: I directed the work, but OpenAI's Astra-6.3 wrote the paper.}
+\thanks{M.R. was supported by NSF grants DMS-2441170, DMS-2345533, and DMS-2342349. This work was supported in part by a grant of access to OpenAI models through the ChatGPT for Academic Researchers program.}
+\address{Matthew Rosenzweig, Carnegie Mellon University,\newline Department of Mathematical Sciences, Pittsburgh, PA}
+\email{mrosenz2@andrew.cmu.edu}
+\date{December 28, 2026}
+
+\begin{document}
+\begin{abstract}
+We study the local statistics of the two-dimensional Coulomb gas at
+inverse temperature two near a cusp or double point of the boundary
+of the droplet. The center of the rescaling approaches the singularity
+while remaining at a prescribed microscopic distance from the boundary.
+We prove that the limiting point process is translation invariant in
+the tangential direction and identify its correlation kernel. This
+resolves the conjectures of Ameur, Kang, Makarov, and Wennman for free
+confinement at cusps and double points and for hard confinement at
+cusps. We also treat double points under hard confinement. More
+generally, in both cases, local convergence in area of the rescaled
+droplet to a strip suffices to determine the limiting process. Upon
+restriction to any bounded Borel set, the convergence is in total
+variation.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Consider a system of $N$ particles in the plane, which we identify
+with $\C$, interacting via the Coulomb potential $-\log|\cdot|$ and
+subject to a confining potential $Q$. We are interested in the local
+statistics of a configuration $(Z_1,\ldots,Z_N)$ distributed according
+to the Gibbs measure
+\begin{equation}\label{eq:gas}
+ \frac{1}{\cZ_N}\prod_{1\le j<k\le N}|Z_j-Z_k|^2
+                      \prod_{j=1}^N e^{-NQ(Z_j)}\dA(Z_j),
+ \qquad dA(Z)\defeq\frac1\pi\,dx\,dy,\quad Z=x+\ii y,
+\end{equation}
+where $\cZ_N$ is the partition function. With the convention that the
+sum in the interaction energy is over unordered pairs, \eqref{eq:gas}
+corresponds to inverse temperature $\beta=2$, for which the associated
+point process is determinantal.
+
+Let $\sigma$ denote the equilibrium measure associated to $Q$ and
+$D\defeq\supp\sigma$ its support, called the \emph{droplet}. In the
+interior of $D$, wherever $Q$ is $C^2$, we have $d\sigma=\Delta Q\dA$.
+Here and throughout this note, we use the convention
+$\Delta\defeq\partial\bp=\frac14\Delta_0$, where
+$\partial=\frac12(\partial_x-\ii\partial_y)$ and $\Delta_0$ is the
+usual Laplacian. Fix $p\in\partial D$ and suppose that $Q$ is $C^2$
+and strictly subharmonic in a neighborhood of $p$. We set
+\begin{equation}\label{eq:scale}
+ c\defeq\Delta Q(p)>0,\qquad s_N\defeq\frac1{\sqrt{Nc}}.
+\end{equation}
+At a regular point $p$ of the boundary, $N\sigma(B_{s_N}(p))\to1/2$,
+consistent with an interparticle distance of order $s_N$. Suppose,
+however, that $p$ is the tip of an outward cusp of $D$ or a double
+point at which two branches of the complement of $D$ are tangent.
+Since $D$ has density zero at $p$, we have
+\begin{equation}
+           N\sigma(B_{R s_N}(p))=o(1),\qquad \forall R>0.
+\end{equation}
+One would thus expect to see no particles upon rescaling about $p$ by
+$s_N^{-1}$. That this is indeed the case for \eqref{eq:gas} is a
+theorem of Ameur, Kang, Makarov, and Wennman \cite[Theorem~1]{AKMW}
+under the assumptions of that work.
+
+The idea of \cite{AKMW} is to keep the scale $s_N$ and move the center
+of the rescaling. Given $T>0$, let $a_N\in D$ be closest to $p$
+subject to $\dist(a_N,\partial D)=Ts_N$. At a double~point,
+we minimize separately on each of the two local branches
+of $D$ at $p$, i.e., the components of
+$(D\cap\overline{B_r(p)})\setminus\{p\}$ for $r>0$ sufficiently small.
+We consider the point process
+\begin{equation}\label{eq:move}
+ \mathcal X_N\defeq\sum_{j=1}^N\delta_{z_j},
+ \qquad z_j\defeq e^{-\ii\theta_N}\frac{Z_j-a_N}{s_N},
+\end{equation}
+where $\theta_N$ is chosen so that the imaginary axis is asymptotically
+tangent to the two arcs of $\partial D$ meeting at $p$. In these
+coordinates, the droplet converges locally to the strip
+$\Sigma_T\defeq\{z\in\C:|\Rea z|\le T\}$.
+
+To see the distinction between the two length scales involved, suppose
+that the width of the droplet at distance $y$ along the common tangent
+is asymptotic to $Ay^m$, where $A>0$ and $m>1$. As we show in
+\cref{ssec:consequences},
+\begin{equation}
+      |a_N-p|\sim\left(\frac{2T s_N}{A}\right)^{1/m}\gg s_N.
+\end{equation}
+Thus, in the coordinates \eqref{eq:move}, the singularity tends to
+infinity, while \emph{both} arcs of the boundary remain at distance
+of order one from the origin. As we shall see, the order of contact
+$m$ determines how fast $a_N$ approaches $p$, but plays no role in
+the limiting point process.
+
+\subsection{The conjectures of Ameur, Kang, Makarov, and Wennman}
+To state the conjectures, we introduce the Ginibre kernel $G$ and the
+entire functions $\gamma,F_T,F_T^{\rm h}$ given by
+\begin{align}
+ G(z,w)&=\exp\left(z\bar w-\tfrac12|z|^2-\tfrac12|w|^2\right),
+ &
+ \gamma(u)&=\frac{1}{\sqrt{2\pi}}e^{-u^2/2},\label{eq:G}\\
+ F_T(u)&=\int_{-2T}^{2T}\gamma(u-t)\dd t,
+ &
+ F_T^{\rm h}(u)&=\int_{-2T}^{2T}\frac{\gamma(u-t)}{F_T(t)}\dd t .
+ \label{eq:F}
+\end{align}
+Hereafter, all correlation kernels are with respect to $dA$.
+
+In the case of \emph{free confinement}, i.e., \eqref{eq:gas} on $\C^N$,
+Ameur, Kang, Makarov, and Wennman \cite[Theorems~2--4]{AKMW} showed
+that, for $T$ sufficiently large, every subsequential limit of
+\eqref{eq:move} is nontrivial. Under the additional assumption of
+translation invariance in the imaginary direction, they deduced from
+Ward's equation that the limiting one-point function is of the form
+\begin{equation}
+               R(z)=\int_J\gamma(2\Rea z-t)\dd t,
+               \qquad\text{for some interval }J\subset[-2T,2T].
+\end{equation}
+Here, the fact that $J$ is an interval follows from the classification
+of Ameur, Kang, and Makarov \cite[Theorem~1.6]{AKM}. The conjecture
+of \cite[p.~12]{AKMW} is that every limit is translation invariant in
+this direction and that one obtains the \emph{full} interval
+$J=[-2T,2T]$.
+
+In the case of \emph{hard confinement}, one conditions the particles
+to lie in $D$. At a cusp, the conjecture of \cite[Section~1.9,
+p.~17]{AKMW} is that every subsequential limit is translation invariant
+in the imaginary direction and is determined by the one-point function
+\begin{equation}
+                R(z)=\ind_{\Sigma_T}(z)F_T^{\rm h}(2\Rea z).
+\end{equation}
+In this case, the classification of solutions to Ward's equation
+in \cite[Theorem~6]{AKMW} assumes, in addition to translation
+invariance, a representation as a Gaussian convolution.
+
+Our main result answers both conjectures in the affirmative for
+\emph{every} $T>0$. We also obtain the hard confinement limit at
+double points.
+
+\subsection{Statement of the main result}\label{ssec:hyp}
+For free confinement, we assume that
+$Q:\C\to\R\cup\{+\infty\}$ is lower semicontinuous, finite on a nonempty
+open set, and
+\begin{equation}\label{eq:growth}
+ \liminf_{|Z|\to\infty}\frac{Q(Z)}{\log |Z|^2}>1.
+\end{equation}
+Under these assumptions, there is a unique minimizer $\sigma$ of
+\begin{equation}\label{eq:eq}
+ \cE_Q(\mu)\defeq\int Q\dd\mu-\iint\log|Z-W|\dd\mu(Z)\dd\mu(W)
+\end{equation}
+among compactly supported probability measures on $\C$
+(see \cite[Theorem~I.1.3]{ST} with weight $e^{-Q/2}$).
+We further assume that $Q$ is $C^2$ in a neighborhood of $\partial D$.
+
+For hard confinement, one can either restrict \eqref{eq:gas} to $D^N$
+and renormalize, or start with a compact set $D$ of positive area
+and a function $Q$ of class $C^2$ in a neighborhood of $D$ such that
+\begin{equation}\label{eq:local}
+             d\sigma=\ind_D\Delta Q\dA
+\end{equation}
+is a probability measure minimizing \eqref{eq:eq} among probability
+measures supported on $D$. Following \cite[Section~1.9]{AKMW}, we
+call such a $D$ a \emph{local droplet} of $Q$, allowing here for $C^2$
+regularity. Hedenmalm and Makarov \cite[Section~5]{HM} introduced local
+droplets as supports of equilibrium measures for localized potentials.
+In the formulation above, $D$ may strictly contain $\supp\sigma$.
+We do not assume that $Q$ admits an extension to $\C$ having $D$ as
+its droplet.
+
+\begin{thm}[Cusps and double points]\label{th:akmw}
+Assume the preceding hypotheses on $Q$ and $D$.
+Let $p\in\partial D$ satisfy \eqref{eq:scale} and be a cusp or double
+point in the sense of \cite[Section~1.4]{AKMW}. In the case of a
+double point of a local droplet \eqref{eq:local}, suppose in addition
+that $p\in\supp\sigma$. More generally, one may replace the geometric
+and support assumptions at $p$ by \eqref{eq:arcs} below.
+
+For every $T>0$ and every choice of the minimizers $a_N$, the point
+process \eqref{eq:move} converges in law as $N\to\infty$ to the
+determinantal point process with correlation kernel
+\begin{align}
+ K_T^{\rm f}(z,w)&=G(z,w) F_T(z+\bar w)
+                  &&\text{in the free case},\label{eq:free}\\
+ K_T^{\rm h}(z,w)&=\ind_{\Sigma_T}(z)\ind_{\Sigma_T}(w)
+                     G(z,w) F_T^{\rm h}(z+\bar w)
+                  &&\text{in the hard case}.\label{eq:hard}
+\end{align}
+Moreover, for every bounded Borel subset of $\C$, the laws of the
+processes restricted to this set converge in total variation.
+For every $k\ge1$, the $k$-point functions converge
+in $L^1_{\loc}(\C^k)$. The convergence is locally uniform on $\C^k$
+in the free case and on $(\C\setminus\partial\Sigma_T)^k$ in the hard case.
+\end{thm}
+
+More precisely, the geometric assumption we use is that, up to a
+translation and rotation, $p=0$ and the chosen branch of $D$ is
+locally of the form
+\begin{equation}\label{eq:arcs}
+ \begin{gathered}
+  f_-(y)\le x\le f_+(y),\qquad 0<y<y_0,\qquad f_-(y)< f_+(y),\\
+  f_\pm\in C^1([0,y_0)),\qquad f_\pm(0)=f_\pm'(0)=0 .
+ \end{gathered}
+\end{equation}
+Locally, $D$ consists of the origin and one such branch at a cusp,
+or two such branches on opposite sides with the same tangent at a
+double point. In particular, the result for hard confinement applies
+to $(3,2)$-cusps of local droplets.
+
+The condition $p\in\supp\sigma$ follows from \eqref{eq:arcs}, since
+$\Delta Q>0$ near $p$ and $|D\cap B_r(p)|>0$ for every $r>0$.
+To see why it matters in the definition of a double point, consider
+$Q(Z)=|Z-2|^2$ and $D=\overline{B_1(2)}\cup[-1,1]$. The equilibrium
+measure for $Q$ is normalized area on the disc. Hence, $D$ satisfies
+\eqref{eq:local}, and adding the segment leaves the hard confinement
+law unchanged. In a small disc about the origin, the complement of
+$D$ consists of two half-discs with a common diameter, yet there is
+no sequence of interior points of $D$ tending to the origin.
+
+Let us make two observations concerning \eqref{eq:free} and
+\eqref{eq:hard}. First, replacing $(z,w)$ by $(z+\ii h,w+\ii h)$,
+$h\in\R$, multiplies either kernel by $e^{-\ii h\Rea z}e^{\ii h\Rea w}$.
+These factors cancel in the determinants defining the correlation
+functions, yielding the desired translation invariance. Second,
+although the one-point functions differ even in the interior of the
+strip, we have
+\begin{equation}\label{eq:mass}
+ \int_{\R}K_T^{\rm f}(x,x)\dd x
+   =\int_{-T}^T K_T^{\rm h}(x,x)\dd x=2T.
+\end{equation}
+Indeed, $\int_\R\gamma(2x-t)\dd x=1/2$, whereas the integral over
+$[-T,T]$ is $F_T(t)/2$. The factor $1/F_T(t)$ in \eqref{eq:F}
+therefore compensates for the restriction to the strip separately
+at each frequency $t$. For the role of the integral of the one-point
+function across the strip in determining the limiting process, see
+Ameur and Byun \cite[Theorems~3.8 and~8.4]{AB}.
+
+\subsection{Prior work}
+Kr\"uger, Lee, and Yang \cite[Theorem~1.2, (1.15)]{KLY} proved the
+free confinement conjecture for a double point
+formed by two merging circles, as also observed by Ameur
+\cite[Section~1.4]{A}. In that model, setting
+$X=-(b_c+\sqrt c)Y^2/2$ at criticality amounts to centering midway
+between the two arcs. With $T=(b_c-\sqrt c)Y^2/(2\sqrt 2)$, their
+difference of error functions gives \eqref{eq:free} up to a phase,
+after multiplication by $\pi t_c$ to pass from $K_{n,N}/n$ to
+$\pi K_{n,N}/N$. Varying $Y$ yields every $T>0$.
+
+The kernel \eqref{eq:free} goes back to the work of Fyodorov,
+Khoruzhenko, and Sommers \cite[(7)--(8)]{FKS} on weak
+non-Hermiticity. See also Akemann, Cikovic, and Venker
+\cite[Theorem~3 and Remark~4]{ACV} and Ameur and Byun
+\cite[Theorems~1.4 and~1.7]{AB}. For the complex Wishart ensemble,
+Byun and Noda \cite[Theorem~1.3(i)]{BN} extended the bulk limit
+of \cite[Theorem~1.7]{AB} to all real parameters $\nu>-1$.
+In the almost-Hermitian regime, the potential depends on $N$ and the
+droplet collapses onto a subset
+of the real line. Under assumptions including translation invariance
+and convergence of the integral of the one-point function across the
+strip, Ameur and Byun \cite[Theorem~8.4]{AB} also obtained the
+one-point function for hard confinement.
+
+More recently, Ameur \cite[Theorems~1.2 and~1.4]{A} proved
+universality of both kernels for almost-Hermitian potentials of the
+form $Q_n(x+\ii y)=V(x)+ny^2/(2c(x)^2)$. Here $V$ and $c$ are real
+analytic near the support of the equilibrium measure $\sigma_V(x)\dd x$
+on $\R$, with $c>0$. At an interior point $p$ of this support
+with $\sigma_V(p)>0$, he assumes in addition that the exterior
+conformal map extends univalently across the upper boundary arc
+to $B_{\eps_n}(p)$, with
+$n\eps_n\to\infty$ (condition $(\dagger)$ of \cite{A}).
+Taking $T=\pi c(p)\sigma_V(p)$ and $(\zeta,\eta)=(\ii z,\ii w)$
+in his notation gives precisely \eqref{eq:free} and \eqref{eq:hard},
+including the restriction to the strip in \cite[(1.16)]{A}.
+
+Already in the early 1980s, Forrester and Smith \cite{FS} and
+Forrester, Jancovici, and Smith \cite{FJS} computed the one- and
+two-point functions of a two-dimensional one-component plasma
+confined to an infinite strip.
+In the almost-circular regime, where the droplet is a thin annulus,
+Ameur and Byun \cite[Theorem~1.9]{AB} obtained the free confinement
+profile. Byun and Seo \cite[Theorems~1.1, 2.1, and~2.2]{BS} obtained
+both \eqref{eq:free} and \eqref{eq:hard}. They noted that, to their
+knowledge, this was the first example in which the one-point function
+conjectured in \cite[Section~1.9]{AKMW} for hard confinement at a cusp
+arose as a scaling limit.
+In fact, they allowed for different confinement parameters at the
+two boundary circles. We give the precise correspondence following
+\cref{th:main}.
+
+In the problem considered here, the droplet is fixed. It is the
+approach of $a_N$ to the singularity that makes the width of the
+droplet comparable to $s_N$.
+
+At regular boundary points, Hedenmalm and Wennman \cite{HW} proved
+universality for free confinement by obtaining asymptotics for planar
+orthogonal polynomials. For hard confinement, Ameur
+\cite[Theorem~1]{A18} treated radially symmetric potentials.
+Cronvall and Wennman \cite[Theorems~B and~C]{CW} proved universality
+in both cases under analyticity assumptions allowing for finitely
+many boundary components. What we call hard confinement corresponds to the
+\emph{soft/hard edge} of \cite{CW}.
+
+\subsection{Method of proof}\label{ssec:method}
+Following Cronvall and Wennman \cite{CW} and Ameur \cite{A}, we study
+the extremal problem for the norm of point evaluation on the space
+of weighted polynomials of degree $<N$.
+For simplicity, let us consider the case of the strip $\Sigma_T$.
+Up to multiplication by a nonvanishing entire function, we expect
+the limiting space to consist of the functions
+\begin{equation}
+ g(z)=\int_{-2T}^{2T} e^{tz}b(t)\dd t,\qquad b\in L^2([-2T,2T]).
+\end{equation}
+There are two difficulties in identifying this space.
+
+First, to show that the Fourier transform of $y\mapsto g(x+\ii y)$
+is supported in $[-2T,2T]$, we need a growth estimate \emph{outside}
+the strip.
+For hard confinement, we only control the norm on the droplet. Even
+for the limiting strip, an $L^2$ bound with Gaussian weight on
+$\Sigma_T$ gives no such control for arbitrary entire functions.
+Indeed, $|e^{j(z-T)}|\le1$ on $\Sigma_T$ for every $j\ge1$, whereas
+$|e^{j(z-T)}|\to\infty$ at every point to its right. We exploit the
+degree constraint by bounding the Dirichlet integral on $\C$ of a
+truncation of the logarithm of the weighted polynomial. By the
+scale invariance of this integral in dimension two, we lose at most a
+polynomial factor in the pointwise estimate, which does not affect
+the Fourier support.
+
+Second, this inclusion alone does not rule out a proper subinterval
+of $[-2T,2T]$. To obtain the full interval, we approximate $g$ for
+\emph{every} $b\in C_c^\infty((-2T,2T))$. As in the approximation of
+reproducing kernels by Cronvall and Wennman
+\cite[Sections~2.3 and~3.4]{CW} and Ameur \cite[Lemmas~3.7 and~4.6]{A},
+we multiply by a cutoff and solve a $\bp$ equation to correct the error.
+The difficulty is that the potential enforcing the degree constraint
+is harmonic outside the droplet, where the derivative of the cutoff
+need not vanish (cf.~\cite[p.~9]{CW}). Thus, we cannot directly apply
+H\"ormander's estimate. Ameur, Hedenmalm, and Makarov
+\cite[(4.18)--(4.20)]{AHM} obtained strict subharmonicity while
+retaining the degree constraint by decreasing the coefficient of the
+obstacle and adding a suitable multiple of $\log(1+|z|^2)$.
+
+Here, for a cutoff varying on $R\le |z|\le2R$ with gradient $O(R^{-1})$,
+a lower bound of order $R^{-2}$ for the Laplacian on this annulus
+suffices. The point is to obtain this bound by a perturbation of the
+potential bounded independently of $R$ and $N$. To this end, we
+average a logarithmic correction over the intersection of the
+rescaled droplet with a rectangle of fixed width and length $R$
+contained in the strip. For each fixed $R$, the fraction of the
+rectangle occupied by the droplet tends to one as $N\to\infty$.
+
+Both arguments use only local convergence in area of the rescaled
+droplet. In \cref{sec:strip}, we state a general result under this
+assumption and deduce \cref{th:akmw} from it. The proof of the
+general result occupies the remainder of the note. We prove the
+upper bound for the norm of point evaluation in \cref{sec:compact}
+and the reverse bound in \cref{sec:recovery}.
+
+\subsection*{Statement on AI use}
+The author used OpenAI's Astra-6.3 in ChatGPT and Codex to develop
+and check mathematical arguments, to search the literature, and to
+draft and revise this note. Opus 5.6
+and Gemini Carbon 4 were used to review an earlier draft.
+
+\section{Universality at cusps and double points}\label{sec:strip}
+
+\subsection{The rescaled droplet and boundary confinement}\label{ssec:rescale}
+Let $Q,D$ be as in \cref{ssec:hyp} and let $p\in\partial D$ satisfy
+\eqref{eq:scale}. We allow for arbitrary centers $a_N\to p$, possibly
+outside $D$, and angles $\theta_N\in\R$. We set
+\begin{equation}\label{eq:DN}
+ \zeta_N(z)=a_N+s_N e^{\ii\theta_N}z,\qquad
+ D_N=\{z: \zeta_N(z)\in D\}.
+\end{equation}
+Given a closed interval $I\subset\R$ with nonempty interior, possibly
+a half-line or $\R$ itself, we set
+\begin{equation}
+ S_I=\{x+\ii y:x\in I\},\qquad d_I(x)=\dist(x,I).
+\end{equation}
+Our only assumption on the geometry of $D_N$ is that
+\begin{equation}\label{eq:area}
+ \lim_{N\to\infty}|(D_N\mathbin{\triangle} S_I)\cap B_R|=0
+                  \qquad\text{for every }R<\infty .
+\end{equation}
+Here, $B_R(z)$ denotes the open disc of radius $R$ centered at $z$,
+$B_R\defeq B_R(0)$, and $|E|\defeq\int_E dA$. In particular, we do
+not assume that $D_N$ contains any fixed disc for all sufficiently
+large $N$. For a local droplet, \eqref{eq:area} implies $p\in\supp\sigma$.
+Indeed, for $R$ such that $|S_I\cap B_R|>0$,
+\begin{equation}
+ \sigma(B_{Rs_N}(a_N))\ge \tfrac c2 s_N^2|D_N\cap B_R|>0
+\end{equation}
+for $N$ sufficiently large, by \eqref{eq:local} and the continuity of
+$\Delta Q$ at $p$.
+
+We next specify the confinement of the particles. Suppose first that
+$D$ is the droplet for the unrestricted problem.
+We denote by $\ph$ the logarithmic potential of $\sigma$, normalized
+so that
+\begin{equation}\label{eq:pot}
+ \ph(Z)=\ell+2\int\log |Z-W|\dd\sigma(W),\qquad
+ \int(\ph-Q)\dd\sigma=0.
+\end{equation}
+As recalled in \cref{sec:pot}, $\ph=Q$ a.e.\ on $D$ and
+$\ph\le Q$ a.e.\ on $\C$. Following Ameur, Kang, and Seo \cite{AKS},
+we vary the confinement outside $D$ by replacing $Q$ with
+\begin{equation}\label{eq:aks}
+ Q^{(\lambda)}=\ph+\lambda(Q-\ph),\qquad 0<\lambda<\infty.
+\end{equation}
+We keep the exponent two in the Vandermonde factor throughout, which
+corresponds to $\beta=1$ in the convention of \cite{AKS}. Given
+$\lambda_N\in(0,\infty]$ converging to $\lambda\in[0,\infty]$, we set
+\begin{equation}\label{eq:wn}
+ w_N=\begin{cases}
+   e^{-NQ^{(\lambda_N)}}& \lambda_N<\infty,\\
+   \ind_D e^{-NQ}&\lambda_N=\infty .
+ \end{cases}
+\end{equation}
+The choices $\lambda_N=1$ and $\lambda_N=\infty$ correspond to free
+and hard confinement, respectively. For a prescribed local droplet
+\eqref{eq:local}, we only consider $\lambda_N=\infty$ and define
+$\ph$ by \eqref{eq:pot} with the constrained equilibrium measure.
+
+We emphasize that $\lambda_N$ may tend to zero arbitrarily fast.
+One cannot, however, take $\lambda_N=0$ at fixed $N$. Fixing $N-1$
+distinct particles and using $\ph(Z)=2\log|Z|+O(1)$ at infinity, we have
+\begin{equation}
+ e^{-N\ph(Z_N)}\prod_{j=1}^{N-1}|Z_N-Z_j|^2\asymp |Z_N|^{-2},
+ \qquad |Z_N|\to\infty,
+\end{equation}
+so that the partition function diverges logarithmically.
+
+\subsection{A general universality theorem}\label{ssec:general}
+For $z=x+\ii y$ and $t\in 2I^\circ\defeq\{2u:u\in I^\circ\}$, let
+\begin{align}
+ m_\lambda(z)&=e^{-|z|^2+2(1-\lambda)d_I(x)^2},
+ &
+ J_\lambda(t)&=\int_{\R} e^{2tx-2x^2+2(1-\lambda)d_I(x)^2}\dd x
+                   \quad(0\le\lambda<\infty),\label{eq:J}\\
+ m_\infty(z)&=\ind_{S_I}(z)e^{-|z|^2},
+ &
+ J_\infty(t)&=\int_I e^{2tx-2x^2}\dd x . \label{eq:Jinfty}
+\end{align}
+We suppress the dependence on $I$. For $\lambda>0$, $J_\lambda$ is
+also finite at the finite endpoints of $2I$. We have
+\begin{equation}\label{eq:compareJ}
+ 0<J_\infty(t)\le J_\lambda(t)\le J_0(t)<\infty,
+ \qquad t\in 2I^\circ.
+\end{equation}
+Indeed, if $b=\sup I<\infty$, the exponent in $J_0$ equals
+$2(t-2b)x+2b^2$ for $x>b$, and $t<2b$. Similarly, if $a=\inf I>-\infty$,
+the exponent equals $2(t-2a)x+2a^2$ for $x<a$, and $t>2a$.
+
+\begin{thm}[Local convergence in area]\label{th:main}
+Let $Q$ and $D$ be as in \cref{ssec:hyp}, $p\in\partial D$ with
+$\Delta Q(p)>0$, and $a_N\to p$. Suppose that \eqref{eq:area} holds
+for the sets $D_N$ defined by \eqref{eq:DN}. Let $\lambda_N\in(0,\infty]$
+tend to $\lambda\in[0,\infty]$, with $\lambda_N=\infty$ for every $N$
+in the case of a separately prescribed local droplet \eqref{eq:local}.
+
+Then, for the Gibbs measure \eqref{eq:gas} with weight $w_N$ given by
+\eqref{eq:wn} and corresponding partition function, the point process
+\eqref{eq:move} converges in law to the
+determinantal point process with correlation kernel
+\begin{equation}\label{eq:kernel}
+ \cK_\lambda(z,w)=
+ \frac{\sqrt{m_\lambda(z)m_\lambda(w)}}{2}
+ e^{-(z^2+\bar w^2)/2}
+ \int_{2I^\circ}\frac{e^{t(z+\bar w)}}{J_\lambda(t)}\dd t.
+\end{equation}
+The convergence is in total variation upon restriction to any bounded
+Borel set.
+For each $k\ge1$, the $k$-point functions converge in
+$L^1_{\loc}(\C^k)$, and locally uniformly if $\lambda<\infty$.
+\end{thm}
+
+The result holds along any subsequence on which the stated limits
+exist. We record a further consequence of the proof for use in
+\cref{sec:centers}. Suppose that $\lambda_N=\infty$ for every $N$.
+If $\ind_{D_N}\to\ind_{S_I}$ locally uniformly on
+$\C\setminus\partial S_I$, then the $k$-point functions converge
+locally uniformly on $(\C\setminus\partial S_I)^k$ (see
+\cref{ssec:processes}).
+
+For $I=\R$, we recover $G$ for every $\lambda$. If $D$ is
+locally the closure of a $C^1$ domain near $p$, taking $a_N=p$ and
+orienting the real axis in the direction of the outward normal yields
+$I=(-\infty,0]$. Under the $C^2$ assumptions on $Q$ in
+\cref{ssec:hyp}, we thus recover the limits of
+Hedenmalm and Wennman \cite{HW} for free confinement and Cronvall
+and Wennman \cite[Theorems~B and~C]{CW} for both free and hard
+confinement. For fixed $\lambda_N=\lambda\in(0,\infty)$, Ameur,
+Kang, and Seo \cite[Theorem~1.2]{AKS} obtained this half-plane limit
+under radial symmetry or their assumptions (P1) and (P2).
+
+Let us check that \eqref{eq:kernel} agrees with the kernels of
+\cref{th:akmw}. Completing the square, we obtain
+\begin{equation}\label{eq:twoJ}
+ J_1(t)=\sqrt{\pi/2}\,e^{t^2/2},
+ \qquad \frac{J_\infty(t)}{J_1(t)}=\int_{2I}\gamma(t-u)\dd u .
+\end{equation}
+In particular, $\inf_{t\in 2I^\circ}J_\infty(t)/J_1(t)>0$. Indeed,
+there exists $\delta>0$ such that for every $t\in 2I^\circ$, either
+$[t-\delta,t]$ or $[t,t+\delta]$ is contained in $2I$, so the ratio
+is bounded from below by $\int_0^\delta\gamma(u)\dd u$. Since
+\begin{equation}
+ \frac{e^{-(|z|^2+|w|^2+z^2+\bar w^2)/2+t(z+\bar w)}}{2J_1(t)}
+                       =G(z,w)\gamma(z+\bar w-t),
+\end{equation}
+taking $I=[-T,T]$ in \eqref{eq:kernel} yields \eqref{eq:free} for
+$\lambda=1$ and, using $J_\infty(t)=J_1(t)F_T(t)$, \eqref{eq:hard}
+for $\lambda=\infty$.
+
+For $I=[-T,T]$, setting $\rho=4T$ and $c_1=c_2=\lambda$ in the
+notation of Byun and Seo \cite[(2.6)--(2.9)]{BS}, we have
+$\Phi^{(\mathbf c)}(t)=2e^{-t^2/2}J_\lambda(t)$ by the change of
+variables $u=2x$ in \eqref{eq:J}. Hence, for $0<\lambda<\infty$,
+\eqref{eq:kernel} agrees with the kernel following Theorem~2.1 of
+\cite{BS}. Their formula (2.16) with $\tau_1=0$ and $\tau_2=1$ gives the
+one-point function in the hard case.
+
+For $I=(-\infty,0]$, let $F(t)=\int_t^\infty\gamma(u)\dd u$.
+As observed in \cite[Section~1.10]{AKMW}, the hard confinement
+profile appears in the work of Smith \cite{Sm}. Its value at the wall was
+computed by Jancovici \cite{J}.
+Since $F'=-\gamma$, $F(0)=1/2$, and $F(-\infty)=1$, we have
+$\cK_1(0,0)=1/2$, while
+\begin{equation}\label{eq:edge}
+ \lim_{x\uparrow0}\cK_\infty(x,x)
+    =\int_{-\infty}^0\frac{\gamma(t)}{F(t)}\dd t=\log 2 .
+\end{equation}
+
+\subsection{Proof of Theorem~\ref{th:akmw}}\label{sec:centers}
+
+To deduce \cref{th:akmw} from \cref{th:main}, we need to locate both
+arcs relative to $a_N$. The constraint $\dist(a_N,\partial D)=Ts_N$
+only specifies the smaller of the two distances. We show that the
+minimality of $|a_N-p|$ forces $a_N$ to be equidistant from the two arcs.
+
+\begin{lem}\label[lem]{lem:depth}
+Assume \eqref{eq:arcs}, with $p=0$. For all sufficiently small
+$\delta>0$, there exists a minimizer $a_\delta=(x_\delta,y_\delta)$
+of $|a|$ on the chosen branch subject to $\dist(a,\partial D)=\delta$.
+Every such minimizer satisfies
+\begin{equation}\label{eq:sides}
+ \delta=o(y_\delta),\qquad
+ f_\pm(y_\delta)-x_\delta=\pm\delta+o(\delta)
+                            \quad\text{as }\delta\downarrow0 .
+\end{equation}
+\end{lem}
+\begin{proof}
+Along the graph of $(f_++f_-)/2$, the distance to $\partial D$ is
+continuous, strictly positive for $y>0$, and tends to zero as
+$y\downarrow0$. Thus, for any sufficiently small $r>0$, the constraint
+set on the chosen branch meets $B_{r/2}$ for all sufficiently small
+$\delta>0$. Its intersection with $\overline{B_r}$ is compact, and
+any competitor outside $\overline{B_r}$ is farther from the origin.
+Hence, a minimizer exists. Since $r$ can be taken arbitrarily small,
+every such $a_\delta$ tends to $0$ as $\delta\downarrow0$.
+Since $f_\pm(y)=o(y)$, we have
+\begin{equation}
+ x_\delta=o(y_\delta),\qquad
+ \delta\le f_+(y_\delta)-f_-(y_\delta)=o(y_\delta).
+\end{equation}
+In particular, every nearest boundary point lies on one of the two
+graphs at positive height.
+
+Suppose, by contradiction, that all the nearest points lie on the
+left graph. For each such point $b$, $(a_\delta-b)/\delta$ is the
+inward unit normal, hence equals $(1,0)+o(1)$ uniformly as
+$\delta\downarrow0$. Taking $v=(1,-1)$, we have for all sufficiently
+small $\delta$,
+\begin{equation}
+     (a_\delta-b)\cdot v>0,\qquad a_\delta\cdot v=x_\delta-y_\delta<0 .
+\end{equation}
+We claim that $\dist(a_\delta+hv,\partial D)>\delta$ for all
+sufficiently small $h>0$. Otherwise, there exist $h_j\downarrow0$
+and $b_j\in\partial D$ such that
+\begin{equation}
+ \delta^2\ge|a_\delta+h_jv-b_j|^2
+       \ge\delta^2+2h_j(a_\delta-b_j)\cdot v+h_j^2|v|^2.
+\end{equation}
+Passing to a subsequence, $b_j\to b$ for some nearest point $b$,
+whence $(a_\delta-b)\cdot v\le0$, a contradiction.
+
+On the other hand, $|a_\delta+hv|<|a_\delta|$ for $h>0$ sufficiently
+small. Following the segment from $a_\delta+hv$ to the origin up to
+its first intersection with $\partial D$, we obtain by continuity
+a point on the same branch satisfying the constraint and closer to
+the origin than $a_\delta$. This contradicts minimality. If all the
+nearest points were on the right graph, we would obtain the same
+contradiction with $v=(-1,-1)$.
+
+Let $(f_\pm(y_\pm),y_\pm)$ be a nearest point on each graph. By the
+formula for the unit normal and $|y_\pm-y_\delta|\le\delta$,
+\begin{equation}
+ f_\pm(y_\delta)-x_\delta
+ =\pm\frac{\delta}{\sqrt{1+f_\pm'(y_\pm)^2}}
+   +O\left(\delta\sup_{|y-y_\delta|\le\delta}|f_\pm'(y)|\right)
+ =\pm\delta+o(\delta),
+\end{equation}
+which completes the proof.
+\end{proof}
+
+\begin{proof}[Proof of \cref{th:akmw}]
+We first verify \eqref{eq:arcs} under the assumptions of
+\cite[Section~1.4]{AKMW}. At a cusp, the tangential and normal
+components of the real analytic parametrization in \cite[(1.3)]{AKMW}
+vanish to order two and order strictly greater than two, respectively.
+Orienting the tangent so that $y>0$ and using the signed square root
+of $y$ as parameter, we obtain the two graphs $x=g(\pm\sqrt y)$,
+where $g$ is real analytic and $g(t)=O(t^3)$. The odd part of $g$
+cannot vanish identically by injectivity of the parametrization of
+the Jordan arc. Thus, for all sufficiently small $y>0$, the graphs
+are strictly separated, their slopes tend to zero as $y\downarrow0$,
+and $D$ lies between them.
+
+At a double point, we understand the two Jordan domains in
+\cite[Section~1.4]{AKMW} to be the two components of $B_r(p)\setminus D$
+for $r>0$ sufficiently small. Their boundaries are regular analytic
+arcs near $p$. The tangent lines at $p$ coincide,
+since otherwise the domains would intersect. Taking the common tangent
+to be vertical, we obtain two analytic graphs in $y$, with the domains
+on opposite sides. If the difference of the graphs had zeros accumulating
+at $0$, it would vanish identically near $0$ by analyticity. Then $D$
+would have zero area near $p$, contradicting $p\in\supp\sigma$.
+Indeed, $\sigma$ is absolutely continuous near $p$ by \eqref{eq:local}
+for a local droplet and by \cref{lem:density} below in the unrestricted
+case. The proof of this fact is independent of \eqref{eq:area}. This proves \eqref{eq:arcs} on both sides of $p$.
+
+Let $\delta=Ts_N$ and $a_\delta=a_N$. By \cref{lem:depth} and the
+mean value theorem, for every fixed $R>0$,
+\begin{equation}\label{eq:uniformsides}
+ \sup_{|v|\le R}
+ \left|\frac{f_\pm(y_\delta+s_Nv)-x_\delta}{s_N}
+                \mp T\right|
+ \le o(1)+R\sup_{|y-y_\delta|\le Rs_N}|f_\pm'(y)|=o(1).
+\end{equation}
+Since $y_\delta/s_N\to\infty$, only the chosen branch meets a fixed
+rescaled disc for $N$ sufficiently large. Thus, \eqref{eq:uniformsides}
+implies $\ind_{D_N}\to\ind_{\Sigma_T}$ locally uniformly off
+$\partial\Sigma_T$, even after rotations through angles tending to
+zero modulo $\pi$, since $-\Sigma_T=\Sigma_T$. This gives
+\eqref{eq:area} by dominated convergence. Applying \cref{th:main}
+with $I=[-T,T]$ and using \eqref{eq:twoJ}, we obtain the desired
+limits. For hard confinement, the locally uniform convergence of the
+$k$-point functions off the boundary follows from the observation
+immediately following \cref{th:main}.
+\end{proof}
+
+Under \eqref{eq:arcs}, the choice of axes in \eqref{eq:move} uses
+only the common tangent at $p$ and requires no regularity of the
+bisectrix. To compare with the conventions of \cite{AKMW}, we now
+return to the real analytic parametrizations used above.
+For hard confinement, placing the tip on the positive imaginary axis,
+as in \cite[Section~1.9]{AKMW}, amounts to a rotation by $\pi+o(1)$
+since $x_\delta=o(y_\delta)$. For free confinement, the imaginary
+axis in \cite[(1.11)]{AKMW} is tangent to the bisectrix. By the
+expansions above, $|f_\pm''(y)|=O(1/y)$. For $|y-y_\delta|\le2\delta$,
+we have $|f_\pm(y)-x_\delta|=O(\delta)$ by \eqref{eq:sides} and the
+mean value theorem. Since $\delta=o(y_\delta)$, we obtain
+\begin{equation}
+ \frac{d^2}{dy^2}\big((f_\pm(y)-x_\delta)^2+(y-y_\delta)^2\big)
+ =2+2f_\pm'(y)^2+2(f_\pm(y)-x_\delta)f_\pm''(y)=2+o(1).
+\end{equation}
+Thus, the nearest point on each side is unique and depends smoothly
+on the center by the implicit function theorem. Writing $d_\pm$ for
+the distances to the two graphs, we have
+$\nabla(d_--d_+)(a_\delta)=(2,0)+o(1)$ by the formulas for the inward
+normals. It follows that the tangent to $\{d_-=d_+\}$ tends to the
+vertical line.
+
+Finally, the change of scale in \cite[(1.11)]{AKMW} multiplies the
+rescaled points by $\kappa_N\defeq(\Delta Q(a_N)/c)^{1/2}\to1$.
+Thus, the $k$-point function $\rho_{N,k}$ is replaced by
+$\kappa_N^{-2k}\rho_{N,k}(\cdot/\kappa_N)$. By continuity of the
+limit, this preserves locally uniform convergence on $\C^k$ in
+the free case and on $(\C\setminus\partial\Sigma_T)^k$ in the hard
+case. It also preserves $L^1_{\loc}$ convergence. Indeed,
+$\kappa_N^{-1}B_R\subset B_{2R}$ for $N$ large, and dilations act
+continuously on $L^1$ by approximation by continuous functions of
+compact support.
+
+For convergence in total variation on $B_R$, we may first restrict
+both processes to $B_{2R}$, then dilate by $\kappa_N$ and restrict
+to $B_R$. Since these operations do not increase the total variation
+distance, it suffices to check continuity under dilation for the law
+of the limiting process restricted to $B_{2R}$. For $k\ge1$, the law
+of the $k$ points, ordered uniformly at random and weighted by the
+probability of having exactly $k$ points, is dominated by $1/k!$
+times the $k$-th factorial moment measure. It thus has an $L^1$
+density, to which the preceding argument applies. The empty
+configuration is unchanged, and the claim follows by summing over
+$k$, since the masses of these measures are summable. Restricting
+once more gives the assertion for every Borel subset of $B_R$.
+
+\subsection{Further consequences of the universality theorem}\label{ssec:consequences}
+
+If $f_+(y)-f_-(y)\sim Ay^m$, we may prescribe the center directly
+in terms of the two graphs, even outside $D$.
+
+\begin{cor}\label[cor]{cor:width}
+Assume the field and confinement hypotheses of \cref{th:main}.
+Let $p\in\partial D$ satisfy \eqref{eq:scale} and \eqref{eq:arcs}, with
+$f_+(y)-f_-(y)=A y^m(1+o(1))$ for $A>0$, $m>1$.
+If $y_N/s_N^{1/m}\to\alpha>0$ and
+$x_N=\tfrac12(f_++f_-)(y_N)+us_N+o(s_N)$, $u\in\R$, then in the
+coordinates of \eqref{eq:arcs}, the limiting kernel at $(x_N,y_N)$
+is given by \eqref{eq:kernel} with $I=[-A\alpha^m/2-u,A\alpha^m/2-u]$.
+\end{cor}
+\begin{proof}
+Since $s_N=o(y_N)$ and $f_\pm'(0)=0$, we have, uniformly for $v$ in
+bounded sets,
+\begin{align}
+ \frac{f_\pm(y_N+s_Nv)-x_N}{s_N}
+  &=\frac{f_\pm(y_N)-x_N}{s_N}+o(1)\notag\\
+  &=\pm\frac{f_+(y_N)-f_-(y_N)}{2s_N}-u+o(1)
+  \longrightarrow \pm\frac{A\alpha^m}{2}-u .
+\end{align}
+This gives \eqref{eq:area}, and the conclusion follows from
+\Cref{th:main}.
+\end{proof}
+
+For the centers of \cref{th:akmw}, \eqref{eq:sides} yields
+\begin{equation}
+ A y_{Ts_N}^m\sim f_+(y_{Ts_N})-f_-(y_{Ts_N})\sim 2T s_N,\qquad
+ |a_N-p|\sim y_{Ts_N}\sim (2T s_N/A)^{1/m}.
+\end{equation}
+Thus, the distance to the singularity is of order $N^{-1/4}$ for a
+quadratic gap and $N^{-1/3}$ for a $(3,2)$-cusp. Even if the two
+graphs have the same leading term, it is the order of their
+\emph{difference} which determines this distance. For fixed $T$,
+neither limiting kernel depends on this order.
+
+\smallskip
+\noindent\emph{Decay of the one-point function.}
+In the half-plane case, the inverse-square decay below goes back to
+Jancovici's computation for a plasma with a permeable boundary
+\cite{J84} (see also Forrester and Honner \cite[(5.38)--(5.39)]{FH}).
+Ameur, Kang, and Seo \cite[discussion following Theorem~1.3]{AKS}
+obtained the same decay by sending the confinement parameter to zero
+in the limiting one-point function. By \cref{th:main}, we may let
+$\lambda_N\to0$ simultaneously with $N\to\infty$. In
+\cref{cor:tails}, we let $r\to\infty$ \emph{after} taking the
+microscopic limit $N\to\infty$.
+
+\begin{cor}\label[cor]{cor:tails}
+Suppose $b\defeq\sup I<\infty$, and let $q_\lambda(x)\defeq\cK_\lambda(x,x)$.
+As $r\to\infty$,
+\begin{equation}\label{eq:tail}
+ q_\lambda(b+r)\sim
+ \begin{cases}
+   \displaystyle\frac{e^{2b^2}}{4J_\lambda(2b)}
+                       \frac{e^{-2\lambda r^2}}{r},&0<\lambda<\infty,\\[6pt]
+   \displaystyle\frac1{4r^2},&\lambda=0 .
+ \end{cases}
+\end{equation}
+The analogous assertion holds at a finite left endpoint by reflection.
+For bounded $I$, we have $\int_\R q_\lambda(x)\dd x=|I|$ for every
+$0\le\lambda\le\infty$, with $|I|$ denoting length.
+\end{cor}
+\begin{proof}
+Let $L\defeq 2(b-\inf I)\in(0,\infty]$. Substituting $t=2b-u$
+in \eqref{eq:kernel}, we obtain, for $\lambda<\infty$,
+\begin{equation}
+ q_\lambda(b+r)=\frac{e^{-2\lambda r^2}}2\int_0^L e^{-2ru}H_\lambda(u)\dd u,
+ \qquad H_\lambda(u)\defeq\frac{e^{2b^2-2bu}}{J_\lambda(2b-u)}.
+\end{equation}
+By \eqref{eq:compareJ} and \eqref{eq:twoJ},
+$H_\lambda(u)\le C_I e^{-u^2/2}$. For $\lambda>0$, $H_\lambda$ is
+continuous at zero. Changing variables $v=2ru$ and using
+dominated convergence, we obtain
+\begin{equation}
+ 4r e^{2\lambda r^2}q_\lambda(b+r)
+   =\int_0^{2rL}e^{-v}H_\lambda(v/(2r))\dd v
+   \longrightarrow H_\lambda(0)=\frac{e^{2b^2}}{J_\lambda(2b)}.
+\end{equation}
+For $\lambda=0$, we have instead
+\begin{align}
+ H_0(u)^{-1}
+ &=\int_\R e^{-2uh-2h^2+2d_I(b+h)^2}\dd h\notag\\
+ &=\frac1{2u}+\int_{-\infty}^0 e^{-2uh-2h^2+2d_I(b+h)^2}\dd h
+ =\frac1{2u}+O_I(1) \qquad (u\downarrow0).
+\end{align}
+Indeed, if $I$ has a finite left endpoint, the exponent for $h<-L/2$
+is $2(L-u)h+L^2/2$, and otherwise the last integral has Gaussian
+decay at $-\infty$. In particular, $H_0(u)\le2u$ on $(0,L)$ and
+$H_0(u)\sim 2u$ as $u\downarrow0$. With the same change of variables,
+\begin{equation}
+      4r^2q_0(b+r)=\int_0^{2rL}e^{-v}rH_0(v/(2r))\dd v
+                    \longrightarrow\int_0^\infty ve^{-v}\dd v=1.
+\end{equation}
+Finally, integrating \eqref{eq:kernel} on the diagonal and applying
+Tonelli's theorem gives, for bounded $I$,
+\begin{equation}
+ \int_\R q_\lambda(x)\dd x
+  =\frac12\int_{2I^\circ}\frac1{J_\lambda(t)}
+       \left(\int_\R e^{2tx-x^2}m_\lambda(x)\dd x\right)\dd t=|I|.
+ \qedhere
+\end{equation}
+\end{proof}
+
+\section{Compactness and identification of the limiting space}\label{sec:compact}
+
+We turn to the proof of \cref{th:main}. In this section, we prove
+an upper bound for the norm of point evaluation on the space of
+rescaled weighted polynomials. The difficulty is to control the
+polynomials outside the droplet given only an $L^2$ bound on the
+droplet. After identifying the limit of the rescaled equilibrium
+potential, we use a Dirichlet integral estimate to obtain the growth
+bound which yields the restriction on the Fourier support described
+in \cref{ssec:method}.
+
+\subsection{The equilibrium potential in microscopic coordinates}\label{sec:pot}
+
+We write $E=\C$ for the unrestricted equilibrium problem and $E=D$
+for the local droplet problem \eqref{eq:local}. We recall that
+\begin{equation}\label{eq:vari}
+ \ph\le Q\quad dA\text{-a.e.\ on }E,\qquad
+ \ph=Q\quad \sigma\text{-a.e.}
+\end{equation}
+Indeed, for any compactly supported probability measure $\nu$ on $E$
+for which the energies and cross term are finite, we have by
+\eqref{eq:eq} and \eqref{eq:pot},
+\begin{align}
+ 0 &\le \left.\frac{d}{dt}\right|_{t=0^+}
+          \cE_Q((1-t)\sigma+t\nu)\notag\\
+   &=\int_E\left(Q(Z)-2\int_E\log|Z-W|\dd\sigma(W)\right)
+             d(\nu-\sigma)(Z)
+    =\int_E(Q-\ph)\dd\nu.
+\end{align}
+Taking for $\nu$ normalized restrictions of $\sigma$, which has finite
+logarithmic energy, we find $Q-\ph\ge0$ $\sigma$-a.e., hence equality
+by \eqref{eq:pot}. Taking for $\nu$ normalized area on bounded subsets
+of $E$ on which $Q$ is bounded, we obtain the first assertion in
+\eqref{eq:vari} by local integrability of the logarithm. In particular,
+\begin{equation}\label{eq:trivial}
+              w_N\le e^{-N\ph}\quad dA\text{-a.e.\ on }\C.
+\end{equation}
+
+In the unrestricted case, $\ph-Q$ is upper semicontinuous and vanishes
+on a dense subset of $D$. Hence, $\ph\ge Q$ on $D$ and $\ph=Q$
+$dA$-a.e.\ on $D$. In particular, $\inf_D\ph>-\infty$. If $Z\notin D$
+and $Z_0$ is a nearest point in $D$, then $|Z_0-W|\le2|Z-W|$ for
+$W\in D$, whence $\ph(Z)\ge\ph(Z_0)-2\log 2$. Thus, $\ph$ is bounded
+from below and locally bounded from above. For a local droplet, the
+same assertions and continuity follow from \eqref{eq:local}.
+
+For finite $\lambda_N$, \eqref{eq:growth} and \eqref{eq:pot} imply
+that $Q^{(\lambda_N)}(Z)\ge(1+\eps\lambda_N)\log|Z|^2-O_N(1)$ at
+infinity for some $\eps>0$. Together with \eqref{eq:trivial}, this
+implies that all polynomials of degree $<N$ belong to $L^2(w_NdA)$.
+For hard confinement this follows by compactness of $D$. Their
+norms are nonzero for nonzero polynomials since $D$ has positive
+area near $p$ by \eqref{eq:area}.
+
+\begin{lem}\label[lem]{lem:density}
+In the unrestricted case, there is a neighborhood of $\partial D$
+in which $\ph=Q$ on $D$ and
+\begin{equation}\label{eq:density}
+ d\sigma=\ind_D\Delta Q\dA,\qquad
+ \Delta_0\ph=4\ind_D\Delta Q.
+\end{equation}
+In both cases, \eqref{eq:density} holds near $p$, where
+$\ph\in C^{1,\alpha}_{\loc}$ for every $0<\alpha<1$ and
+$\ph=Q$ $dA$-a.e.\ on $D$.
+\end{lem}
+\begin{proof}
+In the unrestricted case, the submean inequality and \eqref{eq:vari}
+imply $\ph\le Q$ pointwise wherever $Q$ is continuous, yielding the
+asserted equality. For $Z_0\in D$ sufficiently close to $\partial D$
+and $r$ sufficiently small, uniformly in $Z_0$, averaging
+\eqref{eq:pot} on $\partial B_{2r}(Z_0)$, we find
+\begin{align}
+ 2\log 2\,\sigma(B_r(Z_0))
+ &\le 2\int_{|W-Z_0|<2r}\log\frac{2r}{|W-Z_0|}\dd\sigma(W)\notag\\
+ &=\frac1{2\pi}\int_0^{2\pi}\ph(Z_0+2re^{\ii\theta})\dd\theta
+     -\ph(Z_0)\le C r^2 .\label{eq:jensen}
+\end{align}
+For the last inequality we used $\ph(Z_0)=Q(Z_0)$, the pointwise bound
+$\ph\le Q$ on the circle, and cancellation of the first-order term
+in the Taylor expansion of $Q$ about $Z_0$.
+If $B_r(Z)$ meets $D$ at $W$, then $B_r(Z)\subset B_{2r}(W)$.
+Hence, $\sigma$ has bounded density in a smaller neighborhood of
+$\partial D$.
+Since $\Delta_0\ph=4\pi\sigma$ in distributions with respect to
+Lebesgue measure, interior elliptic regularity gives
+$\ph\in W^{2,q}_{\loc}$ there for every $1<q<\infty$.
+The asserted regularity follows by Sobolev embedding.
+
+Recall that the weak gradient of a Sobolev function vanishes a.e.\
+on its zero set, as follows by restriction to almost every coordinate
+line. Applying this fact successively to $\ph-Q$ and its first
+derivatives, we obtain $D^2\ph=D^2Q$ a.e.\ on $D$ in this neighborhood.
+Since $\ph$ is harmonic in $D^c$, \eqref{eq:density} follows.
+
+For a local droplet, \eqref{eq:density} follows from \eqref{eq:local},
+and the same elliptic estimates apply. Since $\Delta Q>0$ near $p$,
+the measures $\sigma$ and $\ind_D dA$ are mutually absolutely continuous
+there. The desired equality now follows from \eqref{eq:vari}.
+\end{proof}
+
+\smallskip
+\noindent\emph{Removal of the harmonic part.}
+Let $\tau_N=s_N e^{\ii\theta_N}$. The holomorphic polynomial
+\begin{equation}\label{eq:gauge}
+ H_N(z)=N\left(\tfrac12 Q(a_N)+\partial Q(a_N)\tau_N z
+                  +\tfrac12\partial^2 Q(a_N)\tau_N^2 z^2\right)
+\end{equation}
+removes the constant, linear and harmonic quadratic terms at the center.
+Write
+\begin{equation}\label{eq:respot}
+ V_N=NQ\circ \zeta_N-2\Rea H_N,\qquad
+ \Psi_N=N\ph\circ \zeta_N-2\Rea H_N.
+\end{equation}
+The first expression is needed only on fixed compact sets for large
+$N$, where by Taylor's formula
+\begin{equation}
+ V_N(z)=Ns_N^2\,\Delta Q(a_N)|z|^2+o(1)
+       =\frac{\Delta Q(a_N)}{c}|z|^2+o(1)\longrightarrow |z|^2
+\end{equation}
+locally uniformly, since the second derivatives of $Q$ are continuous
+in a neighborhood of $p$.
+
+\begin{lem}\label[lem]{lem:limit}
+Under \eqref{eq:area} one has
+\begin{equation}\label{eq:limit}
+     \Psi_N(z)\longrightarrow \Psi(z)\defeq |z|^2-2d_I(\Rea z)^2
+              \qquad\text{locally uniformly on }\C .
+\end{equation}
+Moreover $M_N(z)\defeq e^{2\Rea H_N(z)}w_N(\zeta_N(z))$ converges to
+$m_\lambda$ in $L^1_{\loc}$, locally uniformly for $\lambda<\infty$.
+The $M_N$ are locally uniformly essentially bounded for large $N$.
+\end{lem}
+\begin{proof}
+Fix $R>0$. By \cref{lem:density} and \eqref{eq:area}, on $B_R$
+we have, for $N$ sufficiently large,
+\begin{equation}\label{eq:deltan}
+ \Delta_0\Psi_N=\frac4c\ind_{D_N}\Delta Q\circ \zeta_N
+          \longrightarrow 4\ind_{S_I}\quad\text{in }L^1,
+ \qquad
+ \Psi_N=V_N\quad\text{a.e. on }D_N .
+\end{equation}
+The convergence of $\Delta_0\Psi_N$ by itself gives no control on
+the harmonic part of $\Psi_N$. To estimate the latter, let $\mu_N$ be
+the pushforward of $2N\sigma$ by $\zeta_N^{-1}$. It has mass
+$2N$ and uniformly bounded density on $|w|<\eta/s_N$ for some
+$\eta>0$. Up to a real harmonic polynomial $P_N$ of degree at most
+two, $\Psi_N$ equals
+\begin{equation}\label{eq:subtraction}
+ \int\left[\log|z-w|-\ind_{\{|w|\ge1\}}
+       \left(\log|w|-\Rea\left(\frac zw+\frac{z^2}{2w^2}\right)\right)
+       \right]\dd\mu_N(w).
+\end{equation}
+Taking $R\ge1$ and $N$ sufficiently large that $2R<\eta/s_N$,
+we estimate \eqref{eq:subtraction} for $|z|\le R$. Since $\mu_N$ has
+uniformly bounded density on $B_{2R}$ and the logarithm is locally
+integrable, the contribution of $|w|\le 2R$ is $O_R(1)$. On the
+complement, the integrand is $O_R(|w|^{-3})$ by Taylor's formula, and
+\begin{equation}
+ \int_{|w|>2R}\frac{d\mu_N(w)}{|w|^3}
+ \le C\int_{2R}^{\eta/s_N}\frac{dr}{r^2}
+       +2N\left(\frac{s_N}{\eta}\right)^3\le C_R .
+\end{equation}
+This bounds \eqref{eq:subtraction} uniformly on $B_R$.
+
+Fix a disc $B$ of positive radius with $\overline B\subset S_I^\circ$. On
+$E_N=B\cap D_N$ we now have $|P_N|\le C_B$ almost everywhere by
+\eqref{eq:deltan}, and $|B\setminus E_N|\to0$. For polynomials of
+degree at most two, $\|P\|_{L^\infty(B)}\le C_B\|P\|_{L^1(B)}$.
+Consequently,
+\begin{equation}
+ \|P_N\|_{L^\infty(B)}
+ \le C_B\|P_N\|_{L^1(E_N)}
+        +C_B|B\setminus E_N|\|P_N\|_{L^\infty(B)} .
+\end{equation}
+Absorbing the last term into the left-hand side, we conclude that the
+coefficients of $P_N$ are bounded uniformly in $N$.
+
+We have proved that $\Psi_N$ is locally uniformly bounded. By
+\eqref{eq:deltan} and interior elliptic estimates, for each $R>0$
+and $1<q<\infty$, we have
+\begin{equation}
+ \|\Psi_N\|_{W^{2,q}(B_R)}
+ \le C_{R,q}\big(\|\Psi_N\|_{L^q(B_{2R})}
+              +\|\Delta_0\Psi_N\|_{L^q(B_{2R})}\big)\le C'_{R,q}
+\end{equation}
+for $N$ sufficiently large depending on $R$. By compactness and a
+diagonal extraction, every subsequence admits a further subsequence
+converging locally uniformly. Let $\widetilde\Psi$ be a subsequential limit.
+Multiplying the identity $\Psi_N=V_N$ on $D_N$ by $\ind_{D_N}$ and
+passing to the limit in $L^1_{\loc}$ along this subsequence, we find
+\begin{equation}
+                \ind_{S_I}(\widetilde\Psi-|\cdot|^2)=0 .
+\end{equation}
+Since $d_I^2$ is $C^1$ and piecewise quadratic, with second derivative
+$2\ind_{\R\setminus I}$ a.e., we have
+$\Delta_0\Psi=4\ind_{S_I}=\Delta_0\widetilde\Psi$ in distributions.
+It follows that $\widetilde\Psi-\Psi$ is
+harmonic on $\C$ and vanishes on the nonempty open set $S_I^\circ$.
+This proves \eqref{eq:limit} for the whole sequence.
+
+If $\lambda_N<\infty$, then on any fixed compact set, for $N$
+sufficiently large,
+\begin{equation}
+          M_N=e^{-\Psi_N-\lambda_N(V_N-\Psi_N)}.
+\end{equation}
+This proves the assertion for $\lambda<\infty$. For $\lambda=\infty$,
+we cannot deduce from $V_N-\Psi_N=o(1)$ on $S_I$ that
+$\lambda_N(V_N-\Psi_N)=o(1)$, even if $\lambda_N$ is finite for
+every $N$. Instead, by \eqref{eq:trivial} and \eqref{eq:deltan},
+$0\le M_N\le e^{-\Psi_N}$ a.e., with $M_N=e^{-V_N}$ a.e.\ on
+$D_N\cap B_R$. Consequently,
+\begin{equation}
+ \int_{S_I\cap B_R}|M_N-e^{-V_N}|\dA
+ \le C_R|(S_I\setminus D_N)\cap B_R|\xrightarrow[N\to\infty]{}0.
+\end{equation}
+On a compact set $K\subset S_I^c$, we have $V_N-\Psi_N\ge c_K>0$
+for $N$ sufficiently large. Hence, for finite $\lambda_N$,
+$\int_K M_N\dA\le C_K e^{-c_K\lambda_N}$, while for $\lambda_N=\infty$
+this integral is bounded by $C_K|D_N\cap K|$. Both bounds tend to
+zero along the respective subsequences. Since $|\partial S_I|=0$
+and the $M_N$ are locally uniformly bounded, this proves the claim.
+\end{proof}
+
+\subsection{A Dirichlet integral estimate for weighted polynomials}\label{sec:energy}
+
+Given a polynomial $P$ of degree $<N$ such that
+$\int_\C |P|^2w_N\dA\le1$, we set
+\begin{equation}\label{eq:f}
+ f_N(z)\defeq s_N P(\zeta_N(z)) e^{-H_N(z)},\qquad
+ \int_\C |f_N|^2M_N\dA\le1 .
+\end{equation}
+By the change of variables $Z=\zeta_N(z)$ and \eqref{eq:respot},
+\begin{equation}
+  \int_\C|f_N|^2 M_N\dA=\int_\C|P|^2 w_N\dA,\qquad
+  |f_N|e^{-\Psi_N/2}=s_N |P\circ\zeta_N|e^{-N\ph\circ\zeta_N/2}.
+\end{equation}
+We denote by $\cP_N$ the image of the space of polynomials of degree
+$<N$ under this isometry.
+
+\begin{prop}\label[prop]{prop:compact}
+There exist $C,A>0$, independent of $N,\lambda_N,P$, such that for
+every compact $K\subset\C$ and every $N$ sufficiently large depending
+on $K$, the functions in \eqref{eq:f} satisfy, for every $z\in K$,
+\begin{equation}\label{eq:growthf}
+       |f_N(z)|e^{-\Psi_N(z)/2}\le C(2+|z|)^A .
+\end{equation}
+The estimate \eqref{eq:growthf} only requires
+$\int_D |P|^2 e^{-NQ}\dA\le1$. The functions satisfying \eqref{eq:f}
+form a normal family, and every locally uniform subsequential limit $f$
+as $N\to\infty$ is entire and satisfies
+\begin{equation}\label{eq:growthlimit}
+ |f(z)|e^{-\Psi(z)/2}\le C(2+|z|)^A,\qquad
+ \int_\C |f|^2 m_\lambda\dA\le1.
+\end{equation}
+\end{prop}
+
+\begin{proof}
+We first prove \eqref{eq:growthf} assuming only
+$\int_D |P|^2e^{-NQ}\dA\le1$. This bound follows from \eqref{eq:f}
+since $w_N=e^{-NQ}$ a.e.\ on $D$.
+
+\smallskip
+\noindent\emph{Truncation.} We would like to estimate the Dirichlet
+integral of
+\begin{equation}\label{eq:v}
+ v_N(z)=\log^+\left(C_0^{-1}s_N |P(\zeta_N(z))|
+                         e^{-N\ph(\zeta_N(z))/2}\right).
+\end{equation}
+Here, $\log^+u\defeq\max(\log u,0)$, with $\log^+0=0$. For a local
+droplet, we take $C_0=1$. In the unrestricted equilibrium problem,
+$\sigma$ may be singular in the interior of $D$, and we first modify
+$v_N$ there.
+
+Let $d>0$ be sufficiently small that \cref{lem:density} applies in the
+$3d$-neighborhood of $\partial D$. If $Z\in D$ and
+$d\le\dist(Z,\partial D)\le2d$, then for $N$ sufficiently large,
+$B_{s_N}(Z)$ lies in the intersection of this neighborhood with $D$.
+Applying the submean inequality to the squared modulus of the holomorphic
+function $W\mapsto P(W)e^{-N(Q(Z)/2+\partial Q(Z)(W-Z))}$, we find
+\begin{align}
+ s_N^2|P(Z)|^2 e^{-NQ(Z)}
+ &\le\int_{B_{s_N}(Z)} |P(W)|^2
+      e^{-N(Q(Z)+2\Rea(\partial Q(Z)(W-Z)))}\dA(W)\notag\\
+ &\le C\int_{B_{s_N}(Z)} |P(W)|^2e^{-NQ(W)}\dA(W)\le C .
+\end{align}
+In the second line, we used Taylor's formula and $N|W-Z|^2\le1/c$.
+Since $\ph(Z)=Q(Z)$, taking $C_0\ge1$ sufficiently large, independently
+of $N$, we obtain $v_N(\zeta_N^{-1}(Z))=0$ throughout this region.
+Hence, we may set $v_N=0$ on the preimage of
+$\{Z\in D:\dist(Z,\partial D)\ge3d/2\}$ without introducing a
+discontinuity.
+
+\smallskip
+\noindent\emph{Estimate of the Dirichlet integral.}
+Observe that $v_N$ is locally Lipschitz, since it vanishes near every
+zero of $P\circ\zeta_N$ and $\ph$ is locally $C^{1,\alpha}$ wherever
+we use \eqref{eq:v}. The degree constraint implies that $v_N$ has
+compact support. Indeed, since $\ph(Z)=2\log|Z|+O(1)$ at infinity,
+$|P(Z)|e^{-N\ph(Z)/2}=O_{N,P}(|Z|^{-1})$. Let $\rho_N$ denote the density of
+$\frac12\Delta_0\Psi_N$ with respect to Lebesgue measure in the region
+where \eqref{eq:v} is retained, extended by zero elsewhere. We claim
+that, in the sense of distributions,
+\begin{equation}\label{eq:lapv}
+ 0\le\rho_N\le C\ind_{D_N},\qquad
+                  \Delta_0 v_N\ge-\rho_N .
+\end{equation}
+The first assertion follows from \eqref{eq:density} near $\partial D$
+and harmonicity of $\ph$ outside $D$, or directly from \eqref{eq:local}
+for a local droplet. For the second, observe that wherever \eqref{eq:v}
+is used,
+\begin{equation}
+ v_N+\frac N2\ph\circ\zeta_N
+   =\max\left\{\frac N2\ph\circ\zeta_N,\,
+                \log(C_0^{-1}s_N |P\circ\zeta_N|)\right\}
+\end{equation}
+is subharmonic. Since $v_N$ vanishes in a neighborhood of the boundary of
+the region where we modified it, the inequality holds on all of $\C$.
+
+Testing \eqref{eq:lapv} against $v_N$, which is justified by
+approximating $v_N$ uniformly and in $W^{1,2}$ by nonnegative smooth
+functions of compact support, we find
+\begin{align}
+ \int_\C|\nabla v_N|^2\dA
+ &\le\int_\C v_N\rho_N\dA\notag\\
+ &\le C\int_{D_N}s_N^2|P(\zeta_N(z))|^2e^{-NQ(\zeta_N(z))}\dA(z)
+ = C\int_D |P|^2 e^{-NQ}\dA\le C .\label{eq:energy}
+\end{align}
+In the second inequality, we used $\log^+u\le u^2$ and
+$\ph\circ\zeta_N=Q\circ\zeta_N$ $\rho_N dA$-a.e. Indeed, $\rho_N dA$
+is dominated by the pushforward of $2N\sigma$ by $\zeta_N^{-1}$,
+so the equality follows from \eqref{eq:vari}. This distinction matters
+for a local droplet if $\Delta Q$ vanishes on a set of positive area.
+
+\smallskip
+\noindent\emph{Pointwise estimate.} Denoting by $v_{B'}$ the average
+of $v$ over a disc $B'$, we obtain from the Poincar\'e inequality
+and \eqref{eq:energy},
+\begin{equation}\label{eq:bmo}
+ \frac1{|B'|}\int_{B'}|v_N-(v_N)_{B'}|\dA
+       \le C\|\nabla v_N\|_{L^2(B')}\le C
+\end{equation}
+independently of the radius. To bound one such average, let
+$B=B_\delta(z_*)$ and $E_N=B\cap D_N$ be as in the proof of
+\cref{lem:limit}. By \eqref{eq:deltan} and the bound on the norm of
+$P$ on $D$, $\int_{E_N}v_N\dA\le C$. Consequently,
+\begin{equation}
+ |E_N|(v_N)_B\le\int_{E_N}v_N\dA+\int_B|v_N-(v_N)_B|\dA\le C_B.
+\end{equation}
+Since $|E_N|\to|B|>0$, we conclude that $(v_N)_B\le C$.
+
+If $B'\subset B''$ and $|B''|\le4|B'|$, then by \eqref{eq:bmo},
+\begin{equation}
+ |(v_N)_{B'}-(v_N)_{B''}|
+ \le\frac4{|B''|}\int_{B''}|v_N-(v_N)_{B''}|\dA\le C.
+\end{equation}
+Given $z\in\C$, let $k$ be the least nonnegative integer such that
+$2^k\delta\ge|z-z_*|$. Both $B_{2^k\delta}(z)$ and $B_{2^k\delta}(z_*)$
+are contained in $B_{2^{k+1}\delta}(z_*)$. Applying the preceding
+inequality successively at radii $2^j\delta$, $0\le j\le k$, about
+each center, we obtain
+\begin{equation}
+ (v_N)_{B_\delta(z)}\le (v_N)_B+C(2k+2)
+                     \le C'(1+\log(2+|z|)).
+\end{equation}
+By \eqref{eq:lapv}, $w\mapsto v_N(w)+C|w-z|^2$ is subharmonic
+for $C$ sufficiently large. The submean inequality gives
+$v_N(z)\le(v_N)_{B_\delta(z)}+C\delta^2$. Since $a_N\to p$, on
+any fixed compact set \eqref{eq:v} holds for all sufficiently large
+$N$. Exponentiating yields \eqref{eq:growthf}.
+
+By \eqref{eq:growthf}, \eqref{eq:limit}, and Montel's theorem, the
+$f_N$ form a normal family. If $f_N\to f$ locally uniformly along a
+subsequence, we obtain the first bound in \eqref{eq:growthlimit} by
+passing to the limit in \eqref{eq:growthf}. Along this subsequence,
+\cref{lem:limit} gives
+\begin{equation}
+ \int_{B_R}|f|^2m_\lambda\dA
+      =\lim_{N\to\infty}\int_{B_R}|f_N|^2M_N\dA\le1 .
+\end{equation}
+Letting $R\to\infty$ gives the second assertion of \eqref{eq:growthlimit}.
+\end{proof}
+
+\subsection{Identification of the limiting space}\label{sec:Fourier}
+
+Multiplying $f$ in \eqref{eq:growthlimit} by $e^{z^2/2}$, we obtain
+a function of at most polynomial growth on vertical lines and at most
+exponential growth in the horizontal direction past either finite
+endpoint of $I$. The following version of the Paley--Wiener theorem
+identifies the corresponding space of entire functions.
+
+For $b$ measurable on $2I^\circ$, let
+\begin{equation}\label{eq:transform}
+  \mathcal B b(z)=\frac{e^{-z^2/2}}{\sqrt{2\pi}}
+                     \int_{2I^\circ}e^{tz}b(t)\dd t,
+  \qquad
+  \|b\|_{\lambda}^2=\frac1\pi\int_{2I^\circ}|b(t)|^2 J_\lambda(t)\dd t.
+\end{equation}
+By \eqref{eq:compareJ} and \eqref{eq:twoJ} one has
+$J_\lambda(t)\ge c_I e^{t^2/2}$ on $2I^\circ$. The integral in
+\eqref{eq:transform} therefore defines an entire function for finite
+$\|b\|_\lambda$, and evaluation is bounded uniformly on compact sets.
+We denote the image of this Hilbert space by $\cH_\lambda$.
+For $I=[-T,T]$ and $\lambda=1,\infty$, these are precisely the
+spaces of Ameur \cite[Theorems~1.3 and~1.5]{A} after rotation by
+$\pi/2$. Here we need to allow for the polynomial loss in
+\eqref{eq:growthlimit} (cf.~\cite[Lemmas~3.1 and~4.2]{A}).
+
+\begin{lem}\label[lem]{lem:spectrum}
+The map $\mathcal B$ is an isometry into $L^2(m_\lambda dA)$.
+Every \emph{entire} function $f$ satisfying \eqref{eq:growthlimit}
+belongs to its image.
+The reproducing kernel of $\cH_\lambda$ is
+\begin{equation}\label{eq:analyticK}
+ L_\lambda(z,w)=\frac{e^{-(z^2+\bar w^2)/2}}2
+           \int_{2I^\circ}\frac{e^{t(z+\bar w)}}{J_\lambda(t)}\dd t .
+\end{equation}
+\end{lem}
+\begin{proof}
+We take the unitary Fourier transform in $y$ with phase $e^{-\ii yt}$.
+For $f=\mathcal B b$, the transform of
+$g(z)=e^{z^2/2}f(z)$ on each line $x+\ii\R$ is $e^{tx}b(t)$,
+with $b$ extended by zero. By Plancherel and Tonelli,
+\begin{align}
+ \int_\C |f|^2 m_\lambda\dA
+ &=\frac1\pi\int_\R e^{-x^2}m_\lambda(x)
+                  \int_\R |g(x+\ii y)|^2\dd y\dd x\notag\\
+ &=\frac1\pi\int_{2I^\circ}|b(t)|^2
+       \left(\int_\R e^{2tx-x^2}m_\lambda(x)\dd x\right)\dd t
+   =\|b\|_\lambda^2 .\label{eq:iso}
+\end{align}
+Taking the inner product linear in the first variable, we have
+$\mathcal B b(w)=\langle b,k_w\rangle_\lambda$, where
+\begin{equation}
+ k_w(t)\defeq\sqrt{\frac\pi2}\,\frac{e^{-\bar w^2/2+t\bar w}}{J_\lambda(t)}.
+\end{equation}
+Hence, $L_\lambda(z,w)=\mathcal B k_w(z)$, giving \eqref{eq:analyticK}.
+
+Conversely, for an entire $f$ as in \eqref{eq:growthlimit} we have
+\begin{equation}\label{eq:fourierbound}
+ |g(x+\ii y)|\le C(2+|x|+|y|)^A e^{x^2-d_I(x)^2}.
+\end{equation}
+In particular, $x\mapsto g(x+\ii\cdot)$ is continuous with values
+in $\mathcal S'(\R)$. Taking the partial Fourier transform in $y$ of
+the Cauchy--Riemann equation $\partial_xg=-\ii\partial_yg$ gives
+$\partial_x\widehat g=t\widehat g$. Testing against compactly supported
+functions of $t$, we obtain $\partial_x(e^{-tx}\widehat g)=0$, whence
+\begin{equation}\label{eq:fourier}
+      \widehat g(x,t)=e^{tx}b(t),\qquad b=\widehat g(0,\cdot)
+                    \quad\text{in }\mathcal D'(\R).
+\end{equation}
+Since $m_\lambda(z)=e^{-|z|^2}$ on $S_I$, by \eqref{eq:growthlimit},
+\begin{equation}
+ \int_I e^{-2x^2}\int_\R |g(x+\ii y)|^2\dd y\dd x
+     =\pi\int_{S_I}|f|^2m_\lambda\dA\le\pi .
+\end{equation}
+Thus, for a.e.\ $x\in I$, $\widehat g(x,\cdot)\in L^2(\R)$. Fixing
+one such $x$ in \eqref{eq:fourier}, we see that $b\in L^2_{\loc}(\R)$.
+In particular, there can be no singular contribution at the endpoints
+of $2I$.
+
+Suppose $b_+=\sup I$ is finite. For
+$\eta\in C_c^\infty((2b_++\eps,\infty))$, $\eps>0$, we have
+\begin{equation}
+       \langle b,\eta\rangle
+              =\langle\widehat g(x,\cdot),e^{-tx}\eta(t)\rangle.
+\end{equation}
+For $x>0$ the Fourier transform of the test function on the right is
+bounded in modulus by
+$C_{\eta,k}(1+x)^k(1+|y|)^{-k}e^{-(2b_++\eps)x}$, by integration
+by parts. Since $x^2-d_I(x)^2=2b_+x-b_+^2$ for $x>b_+$,
+we obtain from \eqref{eq:fourierbound}, for $k>A+1$ and $x$
+sufficiently large,
+\begin{equation}
+ |\langle b,\eta\rangle|
+ \le C_{\eta,k}(1+x)^{A+k}e^{-\eps x}
+       \int_\R (1+|y|)^{A-k}\dd y\longrightarrow0 .
+\end{equation}
+Hence, $b$ vanishes on $(2b_+,\infty)$. If $\inf I>-\infty$, we
+apply the same argument to $g(-z)$, for which $I$ and $b(t)$ are
+replaced by $-I$ and $b(-t)$, respectively. This gives the vanishing
+of $b$ on $(-\infty,2\inf I)$, whence $\supp b\subset 2I$.
+By \eqref{eq:fourier} and Plancherel, the computation \eqref{eq:iso}
+now applies to $b$ and yields $\|b\|_\lambda\le1$. Fourier inversion
+on a.e.\ vertical line in $S_I$ gives $f=\mathcal B b$ a.e.\ there,
+hence everywhere by analyticity.
+\end{proof}
+
+For the approximation argument in \cref{sec:recovery}, we shall
+use the subspace
+\begin{equation}\label{eq:core}
+  \cD=\{\mathcal B b:b\in C_c^\infty(2I^\circ)\}.
+\end{equation}
+Since $J_0$ is convex and finite on $2I^\circ$, it is locally bounded
+there. By \eqref{eq:compareJ} and \eqref{eq:twoJ}, $J_\lambda$ is
+therefore locally bounded above and away from zero on $2I^\circ$.
+Truncating $b$ to compact subintervals of $2I^\circ$ and then
+mollifying, we obtain the density of $\cD$ in $\cH_\lambda$.
+For $b\in C_c^\infty(2I^\circ)$, we also have $\|b\|_0<\infty$.
+Since $m_0=e^{-\Psi}$, \eqref{eq:iso} implies
+\begin{equation}\label{eq:strong}
+             \int_\C |f|^2 e^{-\Psi}\dA<\infty,\qquad f\in\cD.
+\end{equation}
+
+\smallskip
+\noindent\emph{Upper bound for the norm of point evaluation.}
+Let $L^{(N)}$ be the reproducing kernel of $\cP_N$ for the weight $M_N$.
+Fix $z\in\C$. Since $\cP_N$ is finite dimensional, there exists
+$f_N\in\cP_N$ attaining the supremum
+\begin{equation}
+ L^{(N)}(z,z)=\sup\{|h(z)|^2:h\in\cP_N,\ \|h\|_{L^2(M_NdA)}\le1\}.
+\end{equation}
+Along a subsequence realizing the limsup, we may assume by
+\cref{prop:compact}, up to a further extraction, that $f_N\to f$
+locally uniformly. By \eqref{eq:growthlimit} and \cref{lem:spectrum},
+$f$ belongs to the unit ball of $\cH_\lambda$, whence
+\begin{equation}\label{eq:upper}
+     \limsup_{N\to\infty}L^{(N)}(z,z)=|f(z)|^2\le L_\lambda(z,z).
+\end{equation}
+
+\section{Polynomial approximation and convergence of the point processes}\label{sec:recovery}
+
+The bound \eqref{eq:upper} would still hold if all the limits in
+\cref{prop:compact} belonged to a proper closed subspace of
+$\cH_\lambda$. To obtain the matching lower bound, we approximate
+each $f\in\cD$ by rescaled weighted polynomials. To apply H\"ormander's
+estimate, we modify $\Psi_N$ by a uniformly bounded function so as
+to obtain strict subharmonicity on the annulus where the cutoff
+varies. We then deduce convergence of the reproducing kernels,
+first on the diagonal and then on $\C^2$, and conclude the proof
+of \cref{th:main}.
+
+\subsection{Approximation by weighted polynomials}\label{ssec:approx}
+
+We recall a version of H\"ormander's estimate \cite{H} for which
+strict subharmonicity is needed only near the support of the datum.
+
+\begin{lem}\label[lem]{lem:horm}
+Let $\Phi$ be subharmonic on $\C$, locally bounded, and suppose
+$\Delta_0\Phi\ge a>0$ in distributions on an open neighborhood of
+the support of $h\in C_c^\infty(\C)$. There is a distributional
+solution of $\bp u=h$ with
+\begin{equation}\label{eq:horm}
+ \int_\C |u|^2e^{-\Phi}\dA\le\frac4a\int_\C |h|^2e^{-\Phi}\dA.
+\end{equation}
+\end{lem}
+\begin{proof}
+We first suppose that $\Phi$ is smooth. Denote by $\langle\cdot,\cdot\rangle_\Phi$
+and $\|\cdot\|_\Phi$ the inner product and norm of $L^2(e^{-\Phi}dA)$.
+The formal adjoint of $\bp$ is $D_\Phi=-\partial+\partial\Phi$.
+Since $[\bp,D_\Phi]=\frac14\Delta_0\Phi$, integration by parts gives,
+for $v\in C_c^\infty(\C)$,
+\begin{equation}
+ \|D_\Phi v\|_\Phi^2=\|\bp v\|_\Phi^2+
+             \frac14\int_\C |v|^2\Delta_0\Phi\,e^{-\Phi}\dA
+ \ge \frac a4\int_{\supp h}|v|^2e^{-\Phi}\dA .
+\end{equation}
+By Cauchy--Schwarz,
+$|\langle h,v\rangle_\Phi|\le 2a^{-1/2}\|h\|_\Phi\|D_\Phi v\|_\Phi$.
+Applying the Riesz representation theorem on the closure of
+$D_\Phi C_c^\infty(\C)$, we obtain $u$ such that
+$\langle u,D_\Phi v\rangle_\Phi=\langle h,v\rangle_\Phi$ for all
+such $v$ and $\|u\|_\Phi\le 2a^{-1/2}\|h\|_\Phi$. The former identity
+is precisely $\bp u=h$ in the sense of distributions.
+
+In the general case, we convolve $\Phi$ with a smooth nonnegative radial
+approximate identity of compact support at scales decreasing to zero.
+By monotonicity of the circular averages, the resulting $\Phi_j$
+decrease pointwise to $\Phi$. For $j$ large they satisfy the same
+lower bound on $\Delta_0\Phi_j$ in a smaller neighborhood of $\supp h$.
+The corresponding solutions $u_j$ satisfy, for fixed $k$ and $j\ge k$
+sufficiently large,
+\begin{equation}
+ \int_\C |u_j|^2 e^{-\Phi_k}\dA
+ \le \int_\C |u_j|^2e^{-\Phi_j}\dA
+ \le\frac4a\int_\C |h|^2 e^{-\Phi}\dA .
+\end{equation}
+By a diagonal extraction, we obtain a weak limit in each of the spaces
+$L^2(e^{-\Phi_k}dA)$. These limits all agree as distributions and
+solve the desired equation. Weak lower semicontinuity followed by
+monotone convergence as $k\to\infty$ gives \eqref{eq:horm}.
+\end{proof}
+
+\smallskip
+\noindent\emph{Construction of the approximating polynomials.}
+Let $\chi_R$ be smooth, identically one on $B_R$, supported in
+$B_{2R}$, with $0\le\chi_R\le1$ and $|\nabla\chi_R|\le C/R$.
+Write $A_R=\{R\le|z|\le2R\}$.
+
+\begin{lem}\label[lem]{lem:approx}
+There exist $C,R_0>0$ with the following property. For each $R\ge R_0$,
+there exists $N_0(R)$ such that for all $N\ge N_0(R)$ and $f\in\cD$,
+there exists $h_{N,R}\in\cP_N$ satisfying
+\begin{equation}\label{eq:approx}
+ \int_\C |h_{N,R}-\chi_R f|^2e^{-\Psi_N}\dA
+          \le C\int_{A_R}|f|^2e^{-\Psi_N}\dA .
+\end{equation}
+The estimate remains true with $M_N$ in place of $e^{-\Psi_N}$
+on the left-hand side.
+\end{lem}
+\begin{proof}
+We seek a solution of $\bp u=f\bp\chi_R$ in $L^2(e^{-\Psi_N}dA)$.
+Since $\Delta_0\Psi_N=0$ on $D_N^c$, the hypothesis of \cref{lem:horm}
+need not hold on $\supp\bp\chi_R$. Adding $\eps|z|^2$ to $\Psi_N$,
+however small $\eps>0$, would destroy the degree constraint. Indeed,
+after multiplication by $e^{H_N}$, the resulting space would contain
+polynomials of \emph{every} degree.
+
+In the proof of \cite[Lemma~3.7]{A}, Ameur adds
+$\eps\log(1+|Z-p|^2/\delta_n^2)$ to $n$ times the obstacle, where
+$\delta_n$ is the cutoff radius and $0<\eps<1$. Such logarithmic
+growth is compatible with the degree constraint. Here we also want
+the new weight to be comparable to $e^{-\Psi_N}$ uniformly on $\C$.
+To this end, we use the identity
+\begin{equation}
+ \log\left(1+\frac{R^2}{|z-w|^2}\right)
+ =\log\left(1+\frac{|z-w|^2}{R^2}\right)-2\log\frac{|z-w|}{R}.
+\end{equation}
+The last term cancels the logarithmic growth at infinity at the
+expense of introducing a negative Dirac mass at $w$ in the Laplacian.
+To absorb this negative mass, we average in $w$ over a subset of
+$D_N$ on which $\Delta_0\Psi_N$ is bounded from below by a positive
+constant.
+
+More precisely, fix a closed interval $J\subset I^\circ$ of length
+$\ell\in(0,\infty)$ and set
+\begin{equation}
+ E_{N,R}\defeq D_N\cap\{x+\ii y:x\in J,\ |y|\le R/2\}.
+\end{equation}
+For $R$ large, $J+\ii[-R/2,R/2]\subset B_R\cap S_I$. Thus,
+for each such $R$, $\pi|E_{N,R}|\to\ell R$ as $N\to\infty$ by
+\eqref{eq:area}. Since $\Delta Q\circ\zeta_N\to c$ uniformly on $B_R$
+and $\Psi_N$ is subharmonic on $\C$, we deduce from \eqref{eq:deltan}
+that for $N$ sufficiently large depending on $R$,
+\begin{equation}
+ \pi|E_{N,R}|\ge \frac{\ell R}2,\qquad
+ \Delta_0\Psi_N\ge 2\ind_{E_{N,R}}\quad\text{in }\mathcal D'(\C).
+\end{equation}
+Let $\nu_{N,R}$ be the uniform probability measure on $E_{N,R}$,
+with density $\rho_{N,R}=\ind_{E_{N,R}}/(\pi|E_{N,R}|)$ with
+respect to Lebesgue measure. We set
+\begin{equation}\label{eq:transfer}
+ b_{N,R}(z)\defeq\int_\C\log\left(1+\frac{R^2}{|z-w|^2}\right)
+                                    \dd\nu_{N,R}(w).
+\end{equation}
+Since the integrand is locally integrable and $\rho_{N,R}$ is bounded
+and compactly supported, $b_{N,R}$ is continuous. Moreover, writing
+$z=x+\ii y$, $w=u+\ii v$, we have
+\begin{align}
+ 0\le b_{N,R}(z)
+ &\le \frac{2}{\ell R}\int_J\int_{-R/2}^{R/2}
+          \log\left(1+\frac{R^2}{(y-v)^2}\right)\dd v\dd u\notag\\
+ &\le 2\int_\R\log(1+t^{-2})\dd t<\infty .
+\end{align}
+Here we used $|z-w|\ge|y-v|$ and the change of variables $t=(v-y)/R$.
+By $\Delta_0\log|\cdot|=2\pi\delta_0$,
+\begin{equation}\label{eq:curv}
+ \Delta_0 b_{N,R}(z)=4R^2\int_\C\frac{\dd\nu_{N,R}(w)}
+                                  {(R^2+|z-w|^2)^2}
+                       -4\pi\rho_{N,R}(z).
+\end{equation}
+For $R$ sufficiently large,
+$4\pi\rho_{N,R}\le (8\pi/(\ell R))\ind_{E_{N,R}}\le\Delta_0\Psi_N$.
+Thus, $\Phi\defeq\Psi_N+b_{N,R}$ is locally bounded and
+$\Delta_0\Phi\ge0$ in $\mathcal D'(\C)$. Since $\Psi_N$ is subharmonic
+and $b_{N,R}$ is continuous, the averages of $\Phi$ over discs centered
+at any $z$ tend to $\Phi(z)$ as the radii tend to zero. Hence, $\Phi$
+coincides everywhere with its subharmonic representative.
+For $z\in B_{3R}$ and $w\in E_{N,R}$, $|z-w|\le4R$, whence
+$\Delta_0\Phi\ge 4/(17^2R^2)$ on $B_{3R}$. As $\supp\bp\chi_R\subset A_R$,
+\cref{lem:horm} and the uniform bound on $b_{N,R}$ yield a solution
+$u_{N,R}$ of $\bp u_{N,R}=f\bp\chi_R$ satisfying
+\begin{align}
+ \int_\C |u_{N,R}|^2e^{-\Psi_N}\dA
+ &\le C\int_\C |u_{N,R}|^2e^{-\Phi}\dA
+ \le CR^2\int_\C |f\bp\chi_R|^2e^{-\Phi}\dA\notag\\
+ &\le C\int_{A_R}|f|^2e^{-\Psi_N}\dA .
+\end{align}
+Since $\bp(\chi_R f-u_{N,R})=0$ in distributions,
+$h_{N,R}\defeq\chi_R f-u_{N,R}$ has an entire representative.
+Moreover, $h_{N,R}\in L^2(e^{-\Psi_N}dA)$, or equivalently,
+\begin{equation}
+ \int_\C |e^{H_N(z)} h_{N,R}(z)|^2
+                             e^{-N\ph(\zeta_N(z))}\dA(z)<\infty .
+\end{equation}
+Since $N\ph(\zeta_N(z))=2N\log|z|+O_N(1)$ at infinity, expanding
+$e^{H_N(z)}h_{N,R}(z)=\sum_{j\ge0}c_jz^j$ and integrating first in
+the angular variable, we find, for some $r_N>0$,
+\begin{equation}
+             \int_{r_N}^\infty\sum_{j\ge0}|c_j|^2
+                       r^{2j-2N+1}\dd r<\infty .
+\end{equation}
+For $j\ge N-1$, the exponent of $r$ is at least $-1$, so $c_j=0$.
+Thus, $e^{H_N}h_{N,R}$ is a polynomial of degree at most $N-2$.
+Since $\zeta_N$ is affine and invertible, $h_{N,R}\in\cP_N$. This
+proves \eqref{eq:approx}. The last assertion follows from
+\eqref{eq:trivial}, which gives $M_N\le e^{-\Psi_N}$ a.e.
+\end{proof}
+
+\subsection{Convergence of the reproducing kernels}\label{ssec:kernels}
+For the lower bound on the diagonal, fix $z\in\C$, $0\ne f\in\cD$,
+and
+$R>\max(R_0,|z|+2)$, where $R_0$ is as in \cref{lem:approx}.
+For $N\ge N_0(R)$, let $h_{N,R}$ be given by that lemma. Since
+$\chi_R=1$ on $B_1(z)$, the submean inequality applied to $h_{N,R}-f$
+on this disc, the uniform bound on $\Psi_N$ there, and
+\eqref{eq:approx} give
+\begin{align}
+ |h_{N,R}(z)-f(z)|&\le C_z e_{N,R},\label{eq:ev}\\
+ \|h_{N,R}\|_{L^2(M_NdA)}
+   &\le \|\chi_R f\|_{L^2(M_NdA)}+e_{N,R},\notag\\
+ e_{N,R}^2&=C\int_{A_R}|f|^2e^{-\Psi_N}\dA .\notag
+\end{align}
+We first let $N\to\infty$ with $R$ fixed and sufficiently large that
+$B_R\cap S_I^\circ\ne\emptyset$. By \cref{lem:limit},
+\begin{equation}
+ \|\chi_R f\|_{L^2(M_NdA)}\longrightarrow\|\chi_R f\|_{L^2(m_\lambda dA)},
+ \qquad
+ e_{N,R}^2\longrightarrow
+ e_R^2\defeq C\int_{A_R}|f|^2e^{-\Psi}\dA .
+\end{equation}
+Since $f$ is entire and nonzero, the first limit is strictly positive.
+Combining \eqref{eq:ev} with
+$|h_{N,R}(z)|\le L^{(N)}(z,z)^{1/2}\|h_{N,R}\|_{L^2(M_NdA)}$ yields
+\begin{equation}\label{eq:liminf}
+ \liminf_N L^{(N)}(z,z)^{1/2}
+ \ \ge\ \frac{(|f(z)|-C_z e_R)_+}
+                  {\|\chi_R f\|_{L^2(m_\lambda dA)}+e_R}.
+\end{equation}
+By \eqref{eq:strong}, $e_R\to0$ as $R\to\infty$. Moreover,
+$\|\chi_R f\|_{L^2(m_\lambda dA)}\to\|f\|_{L^2(m_\lambda dA)}$
+by dominated convergence. Letting $R\to\infty$ in \eqref{eq:liminf},
+then taking the supremum over $0\ne f\in\cD$, we obtain by density
+\begin{equation}
+ \liminf_{N\to\infty} L^{(N)}(z,z)
+ \ge \sup_{0\ne f\in\cD}\frac{|f(z)|^2}{\|f\|_{L^2(m_\lambda dA)}^2}
+ = L_\lambda(z,z).
+\end{equation}
+
+Together with \eqref{eq:upper}, this proves convergence on the
+diagonal. We now show that
+\begin{equation}\label{eq:analyticconv}
+         L^{(N)}(z,w)\longrightarrow L_\lambda(z,w)
+                   \quad\text{locally uniformly on }\C^2.
+\end{equation}
+By Cauchy--Schwarz and \cref{prop:compact}, the $L^{(N)}$ are locally
+uniformly bounded. By Montel's theorem applied to $L^{(N)}(z,\bar w)$,
+every subsequence admits a locally uniformly convergent subsequence.
+If $L$ is the corresponding limit of $L^{(N)}$ and $l(z)\defeq L(z,z)$,
+then
+\begin{equation}
+       \partial_z^j\bar\partial_w^k L(0,0)
+                =\partial^j\bp^k l(0),\qquad j,k\ge0.
+\end{equation}
+Since $l(z)=L_\lambda(z,z)$, the Taylor coefficients of $L(z,\bar w)$
+and $L_\lambda(z,\bar w)$ coincide. This proves \eqref{eq:analyticconv}.
+
+\subsection{Convergence of the point processes}\label{ssec:processes}
+Let $\rho_{N,k}$ denote the $k$-point function of $\mathcal X_N$, i.e.,
+the density with respect to $dA^{\otimes k}$ of the measure
+\begin{equation}
+       \E\sum_{\substack{1\le j_1,\ldots,j_k\le N\\ j_1,\ldots,j_k
+                  \text{ distinct}}}\delta_{(z_{j_1},\ldots,z_{j_k})}.
+\end{equation}
+Given an orthonormal basis $(p_{j,N})_{j=0}^{N-1}$ of the polynomials
+of degree $<N$ in $L^2(w_NdA)$, let
+$q_{j,N}\defeq s_N(p_{j,N}\circ\zeta_N)e^{-H_N}$. By \eqref{eq:f},
+the $q_{j,N}$ form an orthonormal basis of $\cP_N$. Writing the
+Vandermonde determinant in the basis $(p_{j,N})_{j=0}^{N-1}$ and
+changing variables, we obtain the joint density of $(z_1,\ldots,z_N)$
+with respect to $dA^{\otimes N}$,
+\begin{equation}
+ \frac1{N!}\left|\det[q_{j-1,N}(z_i)]_{i,j=1}^N\right|^2
+ \prod_{i=1}^N M_N(z_i)
+ =\frac1{N!}\det[L^{(N)}(z_i,z_j)]_{i,j=1}^N\prod_{i=1}^N M_N(z_i).
+\end{equation}
+When we expand the squared modulus and integrate, only pairs of
+equal permutations contribute, each with integral one. Integrating
+instead in the last $N-k$ variables forces the two permutations to
+agree there. Summing over the remaining indices by the Cauchy--Binet
+formula and multiplying by $N!/(N-k)!$, we obtain
+\begin{equation}\label{eq:rho}
+ \rho_{N,k}(z_1,\ldots,z_k)=
+ \det[L^{(N)}(z_i,z_j)]_{i,j=1}^k\prod_{i=1}^k M_N(z_i).
+\end{equation}
+By \eqref{eq:analyticconv} and \cref{lem:limit}, the right-hand side
+converges in $L^1_{\loc}$ to $\rho_k\defeq\det[\cK_\lambda(z_i,z_j)]_{i,j=1}^k$,
+locally uniformly if $\lambda<\infty$. If $\lambda_N=\infty$ for
+every $N$, then on each compact set, for $N$ sufficiently large,
+$M_N=\ind_{D_N}e^{-V_N}$. Since $V_N\to|\cdot|^2$ locally uniformly,
+local uniform convergence of $\ind_{D_N}$ to $\ind_{S_I}$ off
+$\partial S_I$ gives local uniform convergence in \eqref{eq:rho}
+on $(\C\setminus\partial S_I)^k$, as asserted after \cref{th:main}.
+By \cref{lem:spectrum},
+\eqref{eq:kernel} is the kernel of the orthogonal projection onto
+$\sqrt{m_\lambda}\,\cH_\lambda$ in $L^2(dA)$.
+
+Let $E\subset\C$ be a bounded Borel set. By Hadamard's inequality,
+$\rho_{N,k}\le C_E^k$ a.e.\ on $E^k$, uniformly in $k$ and in $N$
+sufficiently large, with the conventions $\rho_{N,0}=\rho_0=1$
+and $\rho_{N,k}=0$ for $k>N$.
+
+The Janossy density for exactly $k$
+points in $E$, normalized to have integral $k!\,\mathbb P(\mathcal X_N(E)=k)$,
+is given by
+\begin{equation}\label{eq:jan}
+ j_{N,k}(\mathbf z)=
+ \sum_{l\ge0}\frac{(-1)^l}{l!}
+       \int_{E^l}\rho_{N,k+l}(\mathbf z,\mathbf w)\,dA^{\otimes l}(\mathbf w).
+\end{equation}
+Indeed, given an ordered choice of $k$ points in $E$ and $m$ remaining
+points in $E$, the sum over $l$ weights this choice by
+$\sum_{l=0}^m(-1)^l\binom ml=\ind_{\{m=0\}}$. Denoting by $j_k$
+the right-hand side of \eqref{eq:jan} with $\rho_{k+l}$ in place of
+$\rho_{N,k+l}$, we obtain
+\begin{align}
+ \sum_{k\ge0}\frac{\|j_{N,k}-j_k\|_{L^1(E^k)}}{k!}
+ &\le\sum_{k,l\ge0}\frac{\|\rho_{N,k+l}-\rho_{k+l}\|_{L^1(E^{k+l})}}{k!\,l!}
+ \xrightarrow[N\to\infty]{}0 .
+\end{align}
+Here, we used dominated convergence, with summable majorant $2(C_E|E|)^{k+l}/(k!\,l!)$.
+It follows that the $j_k$ are nonnegative a.e.\ and
+$\sum_{k\ge0}\frac1{k!}\int_{E^k} j_k\,dA^{\otimes k}=1$. They
+therefore define a probability on finite configurations in $E$, and
+the preceding estimate gives convergence to this probability in total
+variation.
+
+These laws are consistent under restriction by passage to the limit.
+Exhausting $\C$ by discs thus defines a locally finite point process.
+Its $k$-point function on $E^k$ is
+\begin{equation}
+ \sum_{l\ge0}\frac1{l!}\int_{E^l}j_{k+l}(\mathbf z,\mathbf w)
+                       \,dA^{\otimes l}(\mathbf w)=\rho_k(\mathbf z),
+\end{equation}
+where the equality follows by substituting the series for $j_{k+l}$
+and using absolute convergence and the binomial formula. Finally,
+convergence of the Laplace functionals on nonnegative functions in
+$C_c(\C)$ follows from total variation convergence on their supports,
+which yields convergence in law for the vague topology and concludes
+the proof of \cref{th:main}.
+
+\begin{thebibliography}{AKMW20}
+\small
+\bibitem[ACV18]{ACV}
+G.~Akemann, M.~Cikovic, and M.~Venker, \emph{Universality at weak
+and strong non-Hermiticity beyond the elliptic Ginibre ensemble},
+Comm. Math. Phys. \textbf{362} (2018), 1111--1141, \arx{1610.06517}.
+
+\bibitem[Ame18]{A18}
+Y.~Ameur, \emph{A note on normal matrix ensembles at the hard edge},
+\arx{1808.06959}.
+
+\bibitem[Ame26]{A}
+Y.~Ameur, \emph{Bulk universality of scaling limits for the almost
+Hermitian Coulomb gas}, preprint (2026), \arx{2610.25364v2}.
+
+\bibitem[AB23]{AB}
+Y.~Ameur and S.-S.~Byun, \emph{Almost-Hermitian random matrices and
+bandlimited point processes}, Anal. Math. Phys. \textbf{13} (2023),
+Art.~52, \arx{2101.03832}.
+
+\bibitem[AHM10]{AHM}
+Y.~Ameur, H.~Hedenmalm, and N.~Makarov, \emph{Berezin transform in
+polynomial Bergman spaces}, Comm. Pure Appl. Math. \textbf{63} (2010),
+1533--1584. Numbering refers to \arx{0807.0369v4}.
+
+\bibitem[AKM19]{AKM}
+Y.~Ameur, N.-G.~Kang, and N.~Makarov, \emph{Rescaling Ward identities
+in the random normal matrix model}, Constr. Approx. \textbf{50}
+(2019), 63--127, \href{https://doi.org/10.1007/s00365-018-9423-9}{doi:10.1007/s00365-018-9423-9}.
+
+\bibitem[AKMW20]{AKMW}
+Y.~Ameur, N.-G.~Kang, N.~Makarov, and A.~Wennman,
+\emph{Scaling limits of random normal matrix processes at singular
+boundary points}, J. Funct. Anal. \textbf{278} (2020), no.~3, 108340.
+\href{https://doi.org/10.1016/j.jfa.2019.108340}{doi:10.1016/j.jfa.2019.108340}.
+Numbering refers to the published version. For the conjectures on
+pp.~12 and~17, see also pp.~8 and~13, respectively, of \arx{1510.08723v3}.
+
+\bibitem[AKS20]{AKS}
+Y.~Ameur, N.-G.~Kang, and S.-M.~Seo,
+\emph{On boundary confinements for the Coulomb gas}, Anal. Math. Phys.
+\textbf{10} (2020), no.~4, Art.~68, \arx{1909.12403}.
+
+\bibitem[BN25]{BN}
+S.-S.~Byun and K.~Noda, \emph{Scaling limits of complex and symplectic
+non-Hermitian Wishart ensembles}, J. Approx. Theory \textbf{308} (2025),
+106148, \arx{2402.18257}.
+
+\bibitem[BS23]{BS}
+S.-S.~Byun and S.-M.~Seo, \emph{Random normal matrices in the
+almost-circular regime}, Bernoulli \textbf{29} (2023), 1615--1637.
+Numbering refers to \arx{2112.11353v1}.
+
+\bibitem[CW25]{CW}
+J.~Cronvall and A.~Wennman, \emph{A direct approach to soft and hard
+edge universality for random normal matrices}, \arx{2511.18628}.
+
+\bibitem[FH99]{FH}
+P.~J.~Forrester and G.~Honner, \emph{Exact statistical properties
+of the zeros of complex random polynomials}, J. Phys. A \textbf{32}
+(1999), 2961--2981, \arx{cond-mat/9812388}.
+
+\bibitem[FJS83]{FJS}
+P.~J.~Forrester, B.~Jancovici, and E.~R.~Smith,
+\emph{The two-dimensional
+one-component plasma at $\Gamma=2$: Behavior of correlation functions
+in strip geometry}, J. Stat. Phys. \textbf{31} (1983), 129--140,
+\href{https://doi.org/10.1007/BF01010926}{doi:10.1007/BF01010926}.
+
+\bibitem[FS82]{FS}
+P.~J.~Forrester and E.~R.~Smith,
+\emph{Effects of
+surface charge on the two-dimensional one-component plasma. II.
+Interacting double layers}, J. Phys. A \textbf{15} (1982), 3861--3868,
+\href{https://doi.org/10.1088/0305-4470/15/12/034}{doi:10.1088/0305-4470/15/12/034}.
+
+\bibitem[FKS97]{FKS}
+Y.~V.~Fyodorov, B.~A.~Khoruzhenko, and H.-J.~Sommers,
+\emph{Almost Hermitian random matrices: Crossover from Wigner-Dyson
+to Ginibre eigenvalue statistics}, Phys. Rev. Lett. \textbf{79}
+(1997), 557--560, \arx{cond-mat/9703152}.
+
+\bibitem[HM13]{HM}
+H.~Hedenmalm and N.~Makarov, \emph{Coulomb gas ensembles and
+Laplacian growth}, Proc. Lond. Math. Soc. (3) \textbf{106} (2013),
+859--907, \arx{1106.2971}.
+
+\bibitem[HW21]{HW}
+H.~Hedenmalm and A.~Wennman, \emph{Planar orthogonal polynomials and
+boundary universality in the random normal matrix model},
+Acta Math. \textbf{227} (2021), 309--406, \arx{1710.06493}.
+
+\bibitem[H\"or65]{H}
+L.~H\"ormander, \emph{$L^2$ estimates and existence theorems for the
+$\bar\partial$ operator}, Acta Math. \textbf{113} (1965), 89--152.
+
+\bibitem[Jan81]{J}
+B.~Jancovici, \emph{Charge distribution and kinetic pressure in a
+plasma: a soluble model}, J. Physique Lett. \textbf{42} (1981),
+L223--L226.
+
+\bibitem[Jan84]{J84}
+B.~Jancovici, \emph{Surface properties of a classical two-dimensional
+one-component plasma: Exact results}, J. Stat. Phys. \textbf{34}
+(1984), 803--815, \href{https://doi.org/10.1007/BF01009442}{doi:10.1007/BF01009442}.
+
+\bibitem[KLY25]{KLY}
+T.~Kr\"uger, S.-Y.~Lee, and M.~Yang, \emph{Local statistics in normal
+matrix models with merging singularity}, Comm. Math. Phys. \textbf{406}
+(2025), Art.~130. Numbering refers to \arx{2306.12263v4}.
+
+\bibitem[ST97]{ST}
+E.~B.~Saff and V.~Totik, \emph{Logarithmic Potentials with External
+Fields}, Grundlehren der mathematischen Wissenschaften, vol.~316,
+Springer, 1997.
+
+\bibitem[Smi82]{Sm}
+E.~R.~Smith, \emph{Effects
+of surface charge on the two-dimensional one-component plasma: I.
+Single double layer structure}, J. Phys. A \textbf{15} (1982),
+1271--1281, \href{https://doi.org/10.1088/0305-4470/15/4/028}{doi:10.1088/0305-4470/15/4/028}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,1010 @@
+[
+ {
+  "name": "StripUniversality.singular_free",
+  "library": "AKMW.singular_free",
+  "file": "AKMW/Frozen/SingularFree.lean",
+  "challenge": "Universality"
+ },
+ {
+  "name": "StripUniversality.singular_hard",
+  "library": "AKMW.singular_hard",
+  "file": "AKMW/Frozen/SingularHard.lean",
+  "challenge": "Universality"
+ },
+ {
+  "name": "StripUniversality.akmw_universality",
+  "library": "AKMW.akmw_universality",
+  "file": "AKMW/Frozen/AkmwUniversality.lean",
+  "challenge": "Universality"
+ },
+ {
+  "name": "StripUniversality.cusp_hasOneBranch",
+  "library": "AKMW.cusp_hasOneBranch",
+  "file": "AKMW/Frozen/CuspHasOneBranch.lean",
+  "challenge": "Universality"
+ },
+ {
+  "name": "StripUniversality.doublePoint_hasTwoBranches",
+  "library": "AKMW.doublePoint_hasTwoBranches",
+  "file": "AKMW/Frozen/DoublePointHasTwoBranches.lean",
+  "challenge": "Universality"
+ },
+ {
+  "name": "StripUniversality.area_pos_of_mem_support",
+  "library": "AKMW.area_pos_of_mem_support",
+  "file": "AKMW/Frozen/AreaPosOfMemSupport.lean",
+  "challenge": "Universality"
+ },
+ {
+  "name": "StripUniversality.depth",
+  "library": "AKMW.depth",
+  "file": "AKMW/Frozen/Depth.lean",
+  "challenge": "Universality"
+ },
+ {
+  "name": "StripUniversality.width",
+  "library": "AKMW.width",
+  "file": "AKMW/Frozen/Width.lean",
+  "challenge": "Universality"
+ },
+ {
+  "name": "StripUniversality.tail_right_pos",
+  "library": "AKMW.tail_right_pos",
+  "file": "AKMW/Frozen/TailRightPos.lean",
+  "challenge": "Universality"
+ },
+ {
+  "name": "StripUniversality.tail_left_pos",
+  "library": "AKMW.tail_left_pos",
+  "file": "AKMW/Frozen/TailLeftPos.lean",
+  "challenge": "Universality"
+ },
+ {
+  "name": "StripUniversality.tail_zero",
+  "library": "AKMW.tail_zero",
+  "file": "AKMW/Frozen/TailZero.lean",
+  "challenge": "Universality"
+ },
+ {
+  "name": "StripUniversality.total_mass",
+  "library": "AKMW.total_mass",
+  "file": "AKMW/Frozen/TotalMass.lean",
+  "challenge": "Universality"
+ },
+ {
+  "name": "StripUniversality.regular_count",
+  "library": "AKMW.regular_count",
+  "file": "AKMW/Frozen/RegularCount.lean",
+  "challenge": "Universality"
+ },
+ {
+  "name": "StripUniversality.singular_count",
+  "library": "AKMW.singular_count",
+  "file": "AKMW/Frozen/SingularCount.lean",
+  "challenge": "Universality"
+ },
+ {
+  "name": "StripUniversality.droplet_tendsto_strip",
+  "library": "AKMW.droplet_tendsto_strip",
+  "file": "AKMW/Frozen/DropletTendstoStrip.lean",
+  "challenge": "Universality"
+ },
+ {
+  "name": "StripUniversality.center_distance",
+  "library": "AKMW.center_distance",
+  "file": "AKMW/Frozen/CenterDistance.lean",
+  "challenge": "Universality"
+ },
+ {
+  "name": "StripUniversality.mem_support_of_branch",
+  "library": "AKMW.mem_support_of_branch",
+  "file": "AKMW/Frozen/MemSupportOfBranch.lean",
+  "challenge": "Universality"
+ },
+ {
+  "name": "StripUniversality.segment_example",
+  "library": "AKMW.segment_example",
+  "file": "AKMW/Frozen/SegmentExample.lean",
+  "challenge": "Universality"
+ },
+ {
+  "name": "StripUniversality.kernel_translate",
+  "library": "AKMW.kernel_translate",
+  "file": "AKMW/Frozen/KernelTranslate.lean",
+  "challenge": "Universality"
+ },
+ {
+  "name": "StripUniversality.process_translate",
+  "library": "AKMW.process_translate",
+  "file": "AKMW/Frozen/ProcessTranslate.lean",
+  "challenge": "Universality"
+ },
+ {
+  "name": "StripUniversality.onePoint",
+  "library": "AKMW.onePoint",
+  "file": "AKMW/Frozen/OnePoint.lean",
+  "challenge": "Universality"
+ },
+ {
+  "name": "StripUniversality.FT_entire",
+  "library": "AKMW.FT_entire",
+  "file": "AKMW/Frozen/FTEntire.lean",
+  "challenge": "Universality"
+ },
+ {
+  "name": "StripUniversality.kernel_mass",
+  "library": "AKMW.kernel_mass",
+  "file": "AKMW/Frozen/KernelMass.lean",
+  "challenge": "Universality"
+ },
+ {
+  "name": "StripUniversality.one_sided_example",
+  "library": "AKMW.one_sided_example",
+  "file": "AKMW/Frozen/OneSidedExample.lean",
+  "challenge": "Universality"
+ },
+ {
+  "name": "StripUniversality.mem_support_of_area",
+  "library": "AKMW.mem_support_of_area",
+  "file": "AKMW/Frozen/MemSupportOfArea.lean",
+  "challenge": "Universality"
+ },
+ {
+  "name": "StripUniversality.Kker_univ",
+  "library": "AKMW.Kker_univ",
+  "file": "AKMW/Frozen/KkerUniv.lean",
+  "challenge": "Universality"
+ },
+ {
+  "name": "StripUniversality.regular_area",
+  "library": "AKMW.regular_area",
+  "file": "AKMW/Frozen/RegularArea.lean",
+  "challenge": "Universality"
+ },
+ {
+  "name": "StripUniversality.regular_universality",
+  "library": "AKMW.regular_universality",
+  "file": "AKMW/Frozen/RegularUniversality.lean",
+  "challenge": "Universality"
+ },
+ {
+  "name": "StripUniversality.Kker_halfPlane",
+  "library": "AKMW.Kker_halfPlane",
+  "file": "AKMW/Frozen/KkerHalfPlane.lean",
+  "challenge": "Universality"
+ },
+ {
+  "name": "StripUniversality.J_one",
+  "library": "AKMW.J_one",
+  "file": "AKMW/Frozen/JOne.lean",
+  "challenge": "Universality"
+ },
+ {
+  "name": "StripUniversality.Kker_strip",
+  "library": "AKMW.Kker_strip",
+  "file": "AKMW/Frozen/KkerStrip.lean",
+  "challenge": "Universality"
+ },
+ {
+  "name": "StripUniversality.J_change",
+  "library": "AKMW.J_change",
+  "file": "AKMW/Frozen/JChange.lean",
+  "challenge": "Universality"
+ },
+ {
+  "name": "StripUniversality.edge_values",
+  "library": "AKMW.edge_values",
+  "file": "AKMW/Frozen/EdgeValues.lean",
+  "challenge": "Universality"
+ },
+ {
+  "name": "StripUniversality.singularity_arcs_regular",
+  "library": "AKMW.singularity_arcs_regular",
+  "file": "AKMW/Frozen/SingularityArcsRegular.lean",
+  "challenge": "Universality"
+ },
+ {
+  "name": "StripUniversality.bisectrix_comparison",
+  "library": "AKMW.bisectrix_comparison",
+  "file": "AKMW/Frozen/BisectrixComparison.lean",
+  "challenge": "Universality"
+ },
+ {
+  "name": "StripUniversality.singular_rescaled",
+  "library": "AKMW.singular_rescaled",
+  "file": "AKMW/Frozen/SingularRescaled.lean",
+  "challenge": "Universality"
+ },
+ {
+  "name": "StripUniversality.doublePoint_witness",
+  "library": "AKMW.doublePoint_witness",
+  "file": "AKMW/Frozen/DoublePointWitness.lean",
+  "challenge": "Universality"
+ },
+ {
+  "name": "StripUniversality.cusp_witness",
+  "library": "AKMW.cusp_witness",
+  "file": "AKMW/Frozen/CuspWitness.lean",
+  "challenge": "Universality"
+ },
+ {
+  "name": "StripUniversality.External.ameur_kernels",
+  "library": "AKMW.External.ameur_kernels",
+  "file": "AKMW/Frozen/AmeurKernels.lean",
+  "challenge": "Universality"
+ },
+ {
+  "name": "StripUniversality.External.ameur_spaces",
+  "library": "AKMW.External.ameur_spaces",
+  "file": "AKMW/Frozen/AmeurSpaces.lean",
+  "challenge": "Universality"
+ },
+ {
+  "name": "StripUniversality.External.kly_kernel",
+  "library": "AKMW.External.kly_kernel",
+  "file": "AKMW/Frozen/KlyKernel.lean",
+  "challenge": "Universality"
+ },
+ {
+  "name": "StripUniversality.External.byunSeo",
+  "library": "AKMW.External.byunSeo",
+  "file": "AKMW/Frozen/ByunSeo.lean",
+  "challenge": "Universality"
+ },
+ {
+  "name": "StripUniversality.External.edge_kernels",
+  "library": "AKMW.External.edge_kernels",
+  "file": "AKMW/Frozen/EdgeKernels.lean",
+  "challenge": "Universality"
+ },
+ {
+  "name": "StripUniversality.External.aks_zero",
+  "library": "AKMW.External.aks_zero",
+  "file": "AKMW/Frozen/AksZero.lean",
+  "challenge": "Universality"
+ },
+ {
+  "name": "StripUniversality.External.aks_zero_limit",
+  "library": "AKMW.External.aks_zero_limit",
+  "file": "AKMW/Frozen/AksZeroLimit.lean",
+  "challenge": "Universality"
+ },
+ {
+  "name": "StripUniversality.External.forresterHonner_zero",
+  "library": "AKMW.External.forresterHonner_zero",
+  "file": "AKMW/Frozen/ForresterHonnerZero.lean",
+  "challenge": "Universality"
+ },
+ {
+  "name": "StripUniversality.External.fks_kernel",
+  "library": "AKMW.External.fks_kernel",
+  "file": "AKMW/Frozen/FksKernel.lean",
+  "challenge": "Universality"
+ },
+ {
+  "name": "StripUniversality.External.acv_kernel",
+  "library": "AKMW.External.acv_kernel",
+  "file": "AKMW/Frozen/AcvKernel.lean",
+  "challenge": "Universality"
+ },
+ {
+  "name": "StripUniversality.External.byunNoda_kernel",
+  "library": "AKMW.External.byunNoda_kernel",
+  "file": "AKMW/Frozen/ByunNodaKernel.lean",
+  "challenge": "Universality"
+ },
+ {
+  "name": "StripUniversality.External.ameurByun_freeOnePoint",
+  "library": "AKMW.External.ameurByun_freeOnePoint",
+  "file": "AKMW/Frozen/AmeurByunFreeOnePoint.lean",
+  "challenge": "Universality"
+ },
+ {
+  "name": "StripUniversality.External.ameurByun_onePoint",
+  "library": "AKMW.External.ameurByun_onePoint",
+  "file": "AKMW/Frozen/AmeurByunOnePoint.lean",
+  "challenge": "Universality"
+ },
+ {
+  "name": "StripUniversality.local_area_universality",
+  "library": "AKMW.local_area_universality",
+  "file": "AKMW/Frozen/LocalAreaUniversality.lean",
+  "challenge": "LocalUniversality"
+ },
+ {
+  "name": "StripUniversality.local_area_universality_along",
+  "library": "AKMW.local_area_universality_along",
+  "file": "AKMW/Frozen/LocalAreaUniversalityAlong.lean",
+  "challenge": "LocalUniversality"
+ },
+ {
+  "name": "StripUniversality.hard_locally_uniform",
+  "library": "AKMW.hard_locally_uniform",
+  "file": "AKMW/Frozen/HardLocallyUniform.lean",
+  "challenge": "LocalUniversality"
+ },
+ {
+  "name": "StripUniversality.density_near_boundary",
+  "library": "AKMW.density_near_boundary",
+  "file": "AKMW/Frozen/DensityNearBoundary.lean",
+  "challenge": "LocalUniversality"
+ },
+ {
+  "name": "StripUniversality.density_near_point",
+  "library": "AKMW.density_near_point",
+  "file": "AKMW/Frozen/DensityNearPoint.lean",
+  "challenge": "LocalUniversality"
+ },
+ {
+  "name": "StripUniversality.limit_potential",
+  "library": "AKMW.limit_potential",
+  "file": "AKMW/Frozen/LimitPotential.lean",
+  "challenge": "LocalUniversality"
+ },
+ {
+  "name": "StripUniversality.polynomial_growth",
+  "library": "AKMW.polynomial_growth",
+  "file": "AKMW/Frozen/PolynomialGrowth.lean",
+  "challenge": "LocalUniversality"
+ },
+ {
+  "name": "StripUniversality.transform_isometry",
+  "library": "AKMW.transform_isometry",
+  "file": "AKMW/Frozen/TransformIsometry.lean",
+  "challenge": "LocalUniversality"
+ },
+ {
+  "name": "StripUniversality.exists_transform_eq",
+  "library": "AKMW.exists_transform_eq",
+  "file": "AKMW/Frozen/ExistsTransformEq.lean",
+  "challenge": "LocalUniversality"
+ },
+ {
+  "name": "StripUniversality.Lker_reproducing",
+  "library": "AKMW.Lker_reproducing",
+  "file": "AKMW/Frozen/LkerReproducing.lean",
+  "challenge": "LocalUniversality"
+ },
+ {
+  "name": "StripUniversality.hormander",
+  "library": "AKMW.hormander",
+  "file": "AKMW/Frozen/Hormander.lean",
+  "challenge": "LocalUniversality"
+ },
+ {
+  "name": "StripUniversality.weighted_approximation",
+  "library": "AKMW.weighted_approximation",
+  "file": "AKMW/Frozen/WeightedApproximation.lean",
+  "challenge": "LocalUniversality"
+ },
+ {
+  "name": "StripUniversality.density_interior",
+  "library": "AKMW.density_interior",
+  "file": "AKMW/Frozen/DensityInterior.lean",
+  "challenge": "LocalUniversality"
+ },
+ {
+  "name": "StripUniversality.existsUnique_equilibrium",
+  "library": "AKMW.existsUnique_equilibrium",
+  "file": "AKMW/Frozen/ExistsUniqueEquilibrium.lean",
+  "challenge": "LocalUniversality"
+ },
+ {
+  "name": "StripUniversality.variational",
+  "library": "AKMW.variational",
+  "file": "AKMW/Frozen/Variational.lean",
+  "challenge": "LocalUniversality"
+ },
+ {
+  "name": "StripUniversality.partition_zero",
+  "library": "AKMW.partition_zero",
+  "file": "AKMW/Frozen/PartitionZero.lean",
+  "challenge": "LocalUniversality"
+ },
+ {
+  "name": "StripUniversality.weight_zero_asymp",
+  "library": "AKMW.weight_zero_asymp",
+  "file": "AKMW/Frozen/WeightZeroAsymp.lean",
+  "challenge": "LocalUniversality"
+ },
+ {
+  "name": "StripUniversality.hatQ_bounds",
+  "library": "AKMW.hatQ_bounds",
+  "file": "AKMW/Frozen/HatQBounds.lean",
+  "challenge": "LocalUniversality"
+ },
+ {
+  "name": "StripUniversality.partition_finite",
+  "library": "AKMW.partition_finite",
+  "file": "AKMW/Frozen/PartitionFinite.lean",
+  "challenge": "LocalUniversality"
+ },
+ {
+  "name": "StripUniversality.VN_tendsto",
+  "library": "AKMW.VN_tendsto",
+  "file": "AKMW/Frozen/VNTendsto.lean",
+  "challenge": "LocalUniversality"
+ },
+ {
+  "name": "StripUniversality.pull_isometry",
+  "library": "AKMW.pull_isometry",
+  "file": "AKMW/Frozen/PullIsometry.lean",
+  "challenge": "LocalUniversality"
+ },
+ {
+  "name": "StripUniversality.evaluation_bounded",
+  "library": "AKMW.evaluation_bounded",
+  "file": "AKMW/Frozen/EvaluationBounded.lean",
+  "challenge": "LocalUniversality"
+ },
+ {
+  "name": "StripUniversality.core_dense",
+  "library": "AKMW.core_dense",
+  "file": "AKMW/Frozen/CoreDense.lean",
+  "challenge": "LocalUniversality"
+ },
+ {
+  "name": "StripUniversality.kernel_convergence",
+  "library": "AKMW.kernel_convergence",
+  "file": "AKMW/Frozen/KernelConvergence.lean",
+  "challenge": "LocalUniversality"
+ },
+ {
+  "name": "StripUniversality.kPoint_eq_det",
+  "library": "AKMW.kPoint_eq_det",
+  "file": "AKMW/Frozen/KPointEqDet.lean",
+  "challenge": "LocalUniversality"
+ },
+ {
+  "name": "StripUniversality.kPoint_density",
+  "library": "AKMW.kPoint_density",
+  "file": "AKMW/Frozen/KPointDensity.lean",
+  "challenge": "LocalUniversality"
+ },
+ {
+  "name": "StripUniversality.Kker_projection",
+  "library": "AKMW.Kker_projection",
+  "file": "AKMW/Frozen/KkerProjection.lean",
+  "challenge": "LocalUniversality"
+ },
+ {
+  "name": "StripUniversality.energy_parts_finite",
+  "library": "AKMW.energy_parts_finite",
+  "file": "AKMW/Frozen/EnergyPartsFinite.lean",
+  "challenge": "LocalUniversality"
+ },
+ {
+  "name": "StripUniversality.energy_parts_finite_local",
+  "library": "AKMW.energy_parts_finite_local",
+  "file": "AKMW/Frozen/EnergyPartsFiniteLocal.lean",
+  "challenge": "LocalUniversality"
+ },
+ {
+  "name": "StripUniversality.uniform_W2q",
+  "library": "AKMW.uniform_W2q",
+  "file": "AKMW/Frozen/UniformW2q.lean",
+  "challenge": "LocalUniversality"
+ },
+ {
+  "name": "StripUniversality.dirichlet_local",
+  "library": "AKMW.dirichlet_local",
+  "file": "AKMW/Frozen/DirichletLocal.lean",
+  "challenge": "LocalUniversality"
+ },
+ {
+  "name": "StripUniversality.dirichlet_free",
+  "library": "AKMW.dirichlet_free",
+  "file": "AKMW/Frozen/DirichletFree.lean",
+  "challenge": "LocalUniversality"
+ },
+ {
+  "name": "StripUniversality.partial_fourier",
+  "library": "AKMW.partial_fourier",
+  "file": "AKMW/Frozen/PartialFourier.lean",
+  "challenge": "LocalUniversality"
+ },
+ {
+  "name": "StripUniversality.laplace_functional_tendsto",
+  "library": "AKMW.laplace_functional_tendsto",
+  "file": "AKMW/Frozen/LaplaceFunctionalTendsto.lean",
+  "challenge": "LocalUniversality"
+ },
+ {
+  "name": "StripUniversality.eJ_bounds",
+  "library": "AKMW.eJ_bounds",
+  "file": "AKMW/Frozen/EJBounds.lean",
+  "challenge": "LocalUniversality"
+ },
+ {
+  "name": "StripUniversality.weight_one",
+  "library": "AKMW.weight_one",
+  "file": "AKMW/Frozen/WeightOne.lean",
+  "challenge": "LocalUniversality"
+ },
+ {
+  "name": "StripUniversality.process_unique",
+  "library": "AKMW.process_unique",
+  "file": "AKMW/Frozen/ProcessUnique.lean",
+  "challenge": "LocalUniversality"
+ },
+ {
+  "name": "StripUniversality.borelSpace_pointMeasure",
+  "library": "AKMW.borelSpace_pointMeasure",
+  "file": "AKMW/Frozen/BorelSpacePointMeasure.lean",
+  "challenge": "LocalUniversality"
+ },
+ {
+  "name": "StripUniversality.Limit.subsequence_along",
+  "library": "AKMW.Limit.subsequence_along",
+  "file": "AKMW/Lib/Limit/Compactness.lean",
+  "challenge": "LocalUniversality"
+ },
+ {
+  "name": "StripUniversality.Limit.infinite_confinement_along",
+  "library": "AKMW.Limit.infinite_confinement_along",
+  "file": "AKMW/Lib/Limit/Confinement.lean",
+  "challenge": "LocalUniversality"
+ },
+ {
+  "name": "StripUniversality.Limit.tendsto_local_mass_along",
+  "library": "AKMW.Limit.tendsto_local_mass_along",
+  "file": "AKMW/Lib/Limit/LocalMass.lean",
+  "challenge": "LocalUniversality"
+ },
+ {
+  "name": "StripUniversality.Assembly.akmw_universality_conventions",
+  "library": "AKMW.Assembly.akmw_universality_conventions",
+  "file": "AKMW/Lib/Assembly/Conventions.lean",
+  "challenge": "SingularGeometry"
+ },
+ {
+  "name": "StripUniversality.Processes.convergesLocallyInTV_dilate",
+  "library": "AKMW.Processes.convergesLocallyInTV_dilate",
+  "file": "AKMW/Lib/Processes/DilateLimit.lean",
+  "challenge": "SingularGeometry"
+ },
+ {
+  "name": "StripUniversality.Processes.localLimit_div",
+  "library": "AKMW.Processes.localLimit_div",
+  "file": "AKMW/Lib/Processes/DilateLocalLimit.lean",
+  "challenge": "SingularGeometry"
+ },
+ {
+  "name": "StripUniversality.Processes.singular_free_rescaled",
+  "library": "AKMW.Processes.singular_free_rescaled",
+  "file": "AKMW/Lib/Processes/DilateStrip.lean",
+  "challenge": "SingularGeometry"
+ },
+ {
+  "name": "StripUniversality.Processes.singular_hard_rescaled",
+  "library": "AKMW.Processes.singular_hard_rescaled",
+  "file": "AKMW/Lib/Processes/DilateStrip.lean",
+  "challenge": "SingularGeometry"
+ },
+ {
+  "name": "StripUniversality.Geometry.conformal_cusp_distance",
+  "library": "AKMW.Geometry.conformal_cusp_distance",
+  "file": "AKMW/Lib/Geometry/CuspOrder.lean",
+  "challenge": "SingularGeometry"
+ },
+ {
+  "name": "StripUniversality.Geometry.double_point_distance",
+  "library": "AKMW.Geometry.double_point_distance",
+  "file": "AKMW/Lib/Geometry/CuspOrder.lean",
+  "challenge": "SingularGeometry"
+ },
+ {
+  "name": "StripUniversality.Geometry.three_two_cusp_gap",
+  "library": "AKMW.Geometry.three_two_cusp_gap",
+  "file": "AKMW/Lib/Geometry/CuspOrder.lean",
+  "challenge": "SingularGeometry"
+ },
+ {
+  "name": "StripUniversality.Geometry.three_two_cusp_distance",
+  "library": "AKMW.Geometry.three_two_cusp_distance",
+  "file": "AKMW/Lib/Geometry/CuspOrder.lean",
+  "challenge": "SingularGeometry"
+ },
+ {
+  "name": "StripUniversality.Geometry.quadratic_gap_distance",
+  "library": "AKMW.Geometry.quadratic_gap_distance",
+  "file": "AKMW/Lib/Geometry/CuspOrder.lean",
+  "challenge": "SingularGeometry"
+ },
+ {
+  "name": "StripUniversality.Geometry.density_zero",
+  "library": "AKMW.Geometry.density_zero",
+  "file": "AKMW/Lib/Geometry/Density.lean",
+  "challenge": "SingularGeometry"
+ },
+ {
+  "name": "StripUniversality.Geometry.nearest_normal",
+  "library": "AKMW.Geometry.nearest_normal",
+  "file": "AKMW/Lib/Geometry/DepthPrinted.lean",
+  "challenge": "SingularGeometry"
+ },
+ {
+  "name": "StripUniversality.Geometry.sides_normal_formula",
+  "library": "AKMW.Geometry.sides_normal_formula",
+  "file": "AKMW/Lib/Geometry/DepthPrinted.lean",
+  "challenge": "SingularGeometry"
+ },
+ {
+  "name": "StripUniversality.Geometry.uniformsides_bound",
+  "library": "AKMW.Geometry.uniformsides_bound",
+  "file": "AKMW/Lib/Geometry/PrintedSteps.lean",
+  "challenge": "SingularGeometry"
+ },
+ {
+  "name": "StripUniversality.Geometry.cusp_param",
+  "library": "AKMW.Geometry.cusp_param",
+  "file": "AKMW/Lib/Geometry/CuspParam.lean",
+  "challenge": "SingularGeometry"
+ },
+ {
+  "name": "StripUniversality.Geometry.cusp_set_param",
+  "library": "AKMW.Geometry.cusp_set_param",
+  "file": "AKMW/Lib/Geometry/CuspParam.lean",
+  "challenge": "SingularGeometry"
+ },
+ {
+  "name": "StripUniversality.Geometry.rotation_tendsto",
+  "library": "AKMW.Geometry.rotation_tendsto",
+  "file": "AKMW/Lib/Geometry/Rotation.lean",
+  "challenge": "SingularGeometry"
+ },
+ {
+  "name": "StripUniversality.Geometry.sides_range",
+  "library": "AKMW.Geometry.sides_range",
+  "file": "AKMW/Lib/Geometry/SidesRange.lean",
+  "challenge": "SingularGeometry"
+ },
+ {
+  "name": "StripUniversality.Limit.sigma_ball_ge_along",
+  "library": "AKMW.Limit.sigma_ball_ge_along",
+  "file": "AKMW/Lib/Limit/SupportBound.lean",
+  "challenge": "SingularGeometry"
+ },
+ {
+  "name": "StripUniversality.Limit.oscillation_le_local",
+  "library": "AKMW.Limit.oscillation_le_local",
+  "file": "AKMW/Lib/Limit/GrowthSteps.lean",
+  "challenge": "SingularGeometry"
+ },
+ {
+  "name": "StripUniversality.Limit.exists_vN_steps",
+  "library": "AKMW.Limit.exists_vN_steps",
+  "file": "AKMW/Lib/Limit/GrowthSteps.lean",
+  "challenge": "SingularGeometry"
+ },
+ {
+  "name": "StripUniversality.Potential.droplet_harmonic_off",
+  "library": "AKMW.Potential.droplet_harmonic_off",
+  "file": "AKMW/Lib/Potential/Printed.lean",
+  "challenge": "SingularGeometry"
+ },
+ {
+  "name": "StripUniversality.Potential.jensen_display",
+  "library": "AKMW.Potential.jensen_display",
+  "file": "AKMW/Lib/Potential/Printed.lean",
+  "challenge": "SingularGeometry"
+ },
+ {
+  "name": "StripUniversality.Potential.weak_hessian_eq",
+  "library": "AKMW.Potential.weak_hessian_eq",
+  "file": "AKMW/Lib/Potential/Printed.lean",
+  "challenge": "SingularGeometry"
+ },
+ {
+  "name": "StripUniversality.Potential.energy_derivative",
+  "library": "AKMW.Potential.energy_derivative",
+  "file": "AKMW/Lib/Potential/PrintedVariation.lean",
+  "challenge": "SingularGeometry"
+ },
+ {
+  "name": "StripUniversality.Potential.upperSemicontinuous_hatQ_sub",
+  "library": "AKMW.Potential.upperSemicontinuous_hatQ_sub",
+  "file": "AKMW/Lib/Potential/PrintedPotential.lean",
+  "challenge": "SingularGeometry"
+ },
+ {
+  "name": "StripUniversality.Potential.dense_hatQ_eq",
+  "library": "AKMW.Potential.dense_hatQ_eq",
+  "file": "AKMW/Lib/Potential/PrintedPotential.lean",
+  "challenge": "SingularGeometry"
+ },
+ {
+  "name": "StripUniversality.Potential.interp_lower_bound",
+  "library": "AKMW.Potential.interp_lower_bound",
+  "file": "AKMW/Lib/Potential/PrintedPotential.lean",
+  "challenge": "SingularGeometry"
+ },
+ {
+  "name": "StripUniversality.Growth.mutually_absolutelyContinuous",
+  "library": "AKMW.Growth.mutually_absolutelyContinuous",
+  "file": "AKMW/Lib/Growth/MutualAC.lean",
+  "challenge": "SingularGeometry"
+ },
+ {
+  "name": "StripUniversality.Growth.contDiff_dI_sq",
+  "library": "AKMW.Growth.contDiff_dI_sq",
+  "file": "AKMW/Lib/Growth/DistanceSquare.lean",
+  "challenge": "SingularGeometry"
+ },
+ {
+  "name": "StripUniversality.Growth.dI_sq_second_derivative",
+  "library": "AKMW.Growth.dI_sq_second_derivative",
+  "file": "AKMW/Lib/Growth/DistanceSquare.lean",
+  "challenge": "SingularGeometry"
+ },
+ {
+  "name": "StripUniversality.Growth.collar_chain",
+  "library": "AKMW.Growth.collar_chain",
+  "file": "AKMW/Lib/Growth/PrintedSteps.lean",
+  "challenge": "SingularGeometry"
+ },
+ {
+  "name": "StripUniversality.Growth.collar_chain_free",
+  "library": "AKMW.Growth.collar_chain_free",
+  "file": "AKMW/Lib/Growth/PrintedSteps.lean",
+  "challenge": "SingularGeometry"
+ },
+ {
+  "name": "StripUniversality.Growth.average_steps_along",
+  "library": "AKMW.Growth.average_steps_along",
+  "file": "AKMW/Lib/Growth/PrintedSteps.lean",
+  "challenge": "SingularGeometry"
+ },
+ {
+  "name": "StripUniversality.Growth.vN_add_eq_max",
+  "library": "AKMW.Growth.vN_add_eq_max",
+  "file": "AKMW/Lib/Growth/Subharmonic.lean",
+  "challenge": "SingularGeometry"
+ },
+ {
+  "name": "StripUniversality.Growth.vN_add_subharmonic_local",
+  "library": "AKMW.Growth.vN_add_subharmonic_local",
+  "file": "AKMW/Lib/Growth/Subharmonic.lean",
+  "challenge": "SingularGeometry"
+ },
+ {
+  "name": "StripUniversality.Growth.vN_add_subharmonic_free",
+  "library": "AKMW.Growth.vN_add_subharmonic_free",
+  "file": "AKMW/Lib/Growth/Subharmonic.lean",
+  "challenge": "SingularGeometry"
+ },
+ {
+  "name": "StripUniversality.Fourier.eJ_convex",
+  "library": "AKMW.Fourier.eJ_convex",
+  "file": "AKMW/Lib/Fourier/Printed.lean",
+  "challenge": "LimitKernels"
+ },
+ {
+  "name": "StripUniversality.Fourier.convexOn_J",
+  "library": "AKMW.Fourier.convexOn_J",
+  "file": "AKMW/Lib/Fourier/Printed.lean",
+  "challenge": "LimitKernels"
+ },
+ {
+  "name": "StripUniversality.Fourier.J_zero_exponent_right",
+  "library": "AKMW.Fourier.J_zero_exponent_right",
+  "file": "AKMW/Lib/Fourier/Endpoint.lean",
+  "challenge": "LimitKernels"
+ },
+ {
+  "name": "StripUniversality.Fourier.J_zero_exponent_left",
+  "library": "AKMW.Fourier.J_zero_exponent_left",
+  "file": "AKMW/Lib/Fourier/Endpoint.lean",
+  "challenge": "LimitKernels"
+ },
+ {
+  "name": "StripUniversality.Fourier.exists_integral_rgam_le_ratio",
+  "library": "AKMW.Fourier.exists_integral_rgam_le_ratio",
+  "file": "AKMW/Lib/Fourier/Printed.lean",
+  "challenge": "LimitKernels"
+ },
+ {
+  "name": "StripUniversality.Fourier.exists_amplitude_le",
+  "library": "AKMW.Fourier.exists_amplitude_le",
+  "file": "AKMW/Lib/Fourier/Printed.lean",
+  "challenge": "LimitKernels"
+ },
+ {
+  "name": "StripUniversality.Fourier.ampH_zero_le",
+  "library": "AKMW.Fourier.ampH_zero_le",
+  "file": "AKMW/Lib/Fourier/Endpoint.lean",
+  "challenge": "LimitKernels"
+ },
+ {
+  "name": "StripUniversality.Fourier.exists_ampH_zero_inv_sub_le",
+  "library": "AKMW.Fourier.exists_ampH_zero_inv_sub_le",
+  "file": "AKMW/Lib/Fourier/Endpoint.lean",
+  "challenge": "LimitKernels"
+ },
+ {
+  "name": "StripUniversality.Fourier.tendsto_ampH_zero_div",
+  "library": "AKMW.Fourier.tendsto_ampH_zero_div",
+  "file": "AKMW/Lib/Fourier/Endpoint.lean",
+  "challenge": "LimitKernels"
+ },
+ {
+  "name": "StripUniversality.Fourier.four_mul_Kker_right_eq",
+  "library": "AKMW.Fourier.four_mul_Kker_right_eq",
+  "file": "AKMW/Lib/Fourier/TailIntegral.lean",
+  "challenge": "LimitKernels"
+ },
+ {
+  "name": "StripUniversality.Fourier.four_mul_sq_Kker_zero_right_eq",
+  "library": "AKMW.Fourier.four_mul_sq_Kker_zero_right_eq",
+  "file": "AKMW/Lib/Fourier/TailIntegral.lean",
+  "challenge": "LimitKernels"
+ },
+ {
+  "name": "StripUniversality.Fourier.integral_Kker_self_eq_integral_freq",
+  "library": "AKMW.Fourier.integral_Kker_self_eq_integral_freq",
+  "file": "AKMW/Lib/Fourier/TailIntegral.lean",
+  "challenge": "LimitKernels"
+ },
+ {
+  "name": "StripUniversality.Fourier.isComplete_transform_image",
+  "library": "AKMW.Fourier.isComplete_transform_image",
+  "file": "AKMW/Lib/Fourier/Printed.lean",
+  "challenge": "LimitKernels"
+ },
+ {
+  "name": "StripUniversality.Fourier.lintegral_transform_steps",
+  "library": "AKMW.Fourier.lintegral_transform_steps",
+  "file": "AKMW/Lib/Fourier/PrintedSteps.lean",
+  "challenge": "LimitKernels"
+ },
+ {
+  "name": "StripUniversality.Fourier.norm_gfun_le",
+  "library": "AKMW.Fourier.norm_gfun_le",
+  "file": "AKMW/Lib/Fourier/PrintedSteps.lean",
+  "challenge": "LimitKernels"
+ },
+ {
+  "name": "StripUniversality.Fourier.exists_continuous_tempered",
+  "library": "AKMW.Fourier.exists_continuous_tempered",
+  "file": "AKMW/Lib/Fourier/Equation.lean",
+  "challenge": "LimitKernels"
+ },
+ {
+  "name": "StripUniversality.Fourier.hasDerivAt_partial_fourier",
+  "library": "AKMW.Fourier.hasDerivAt_partial_fourier",
+  "file": "AKMW/Lib/Fourier/Equation.lean",
+  "challenge": "LimitKernels"
+ },
+ {
+  "name": "StripUniversality.Fourier.hasDerivAt_exp_mul_partial_fourier",
+  "library": "AKMW.Fourier.hasDerivAt_exp_mul_partial_fourier",
+  "file": "AKMW/Lib/Fourier/Equation.lean",
+  "challenge": "LimitKernels"
+ },
+ {
+  "name": "StripUniversality.Fourier.lintegral_lines_eq",
+  "library": "AKMW.Fourier.lintegral_lines_eq",
+  "file": "AKMW/Lib/Fourier/Lines.lean",
+  "challenge": "LimitKernels"
+ },
+ {
+  "name": "StripUniversality.Fourier.lintegral_lines_le",
+  "library": "AKMW.Fourier.lintegral_lines_le",
+  "file": "AKMW/Lib/Fourier/Lines.lean",
+  "challenge": "LimitKernels"
+ },
+ {
+  "name": "StripUniversality.Fourier.ae_partial_fourier_memLp",
+  "library": "AKMW.Fourier.ae_partial_fourier_memLp",
+  "file": "AKMW/Lib/Fourier/Lines.lean",
+  "challenge": "LimitKernels"
+ },
+ {
+  "name": "StripUniversality.Fourier.exists_locally_sq_integrable_spectrum",
+  "library": "AKMW.Fourier.exists_locally_sq_integrable_spectrum",
+  "file": "AKMW/Lib/Fourier/Printed.lean",
+  "challenge": "LimitKernels"
+ },
+ {
+  "name": "StripUniversality.Dbar.hormander_printed",
+  "library": "AKMW.Dbar.hormander_printed",
+  "file": "AKMW/Lib/Dbar/PrintedGeneral.lean",
+  "challenge": "LimitKernels"
+ },
+ {
+  "name": "StripUniversality.Dbar.lintegral_remark_lt_top",
+  "library": "AKMW.Dbar.lintegral_remark_lt_top",
+  "file": "AKMW/Lib/Dbar/Remark.lean",
+  "challenge": "LimitKernels"
+ },
+ {
+  "name": "StripUniversality.Dbar.degree_constraint_lost",
+  "library": "AKMW.Dbar.degree_constraint_lost",
+  "file": "AKMW/Lib/Dbar/Remark.lean",
+  "challenge": "LimitKernels"
+ },
+ {
+  "name": "StripUniversality.Dbar.isSubharmonic_PsiN",
+  "library": "AKMW.Dbar.isSubharmonic_PsiN",
+  "file": "AKMW/Lib/Dbar/SubharmonicRep.lean",
+  "challenge": "LimitKernels"
+ },
+ {
+  "name": "StripUniversality.Dbar.exists_abs_hatQ_chart_sub_le",
+  "library": "AKMW.Dbar.exists_abs_hatQ_chart_sub_le",
+  "file": "AKMW/Lib/Dbar/PrintedAsymptotics.lean",
+  "challenge": "LimitKernels"
+ },
+ {
+  "name": "StripUniversality.Dbar.power_series_argument",
+  "library": "AKMW.Dbar.power_series_argument",
+  "file": "AKMW/Lib/Dbar/Coeff.lean",
+  "challenge": "LimitKernels"
+ },
+ {
+  "name": "StripUniversality.Dbar.transfer_display_along",
+  "library": "AKMW.Dbar.transfer_display_along",
+  "file": "AKMW/Lib/Dbar/PrintedSteps.lean",
+  "challenge": "LimitKernels"
+ },
+ {
+  "name": "StripUniversality.Dbar.solution_display_along",
+  "library": "AKMW.Dbar.solution_display_along",
+  "file": "AKMW/Lib/Dbar/PrintedSteps.lean",
+  "challenge": "LimitKernels"
+ },
+ {
+  "name": "StripUniversality.Assembly.exists_LN_eq_pull",
+  "library": "AKMW.Assembly.exists_LN_eq_pull",
+  "file": "AKMW/Lib/Assembly/KernelPrinted.lean",
+  "challenge": "LimitKernels"
+ },
+ {
+  "name": "StripUniversality.Assembly.integral_LN_mul_pull",
+  "library": "AKMW.Assembly.integral_LN_mul_pull",
+  "file": "AKMW/Lib/Assembly/KernelPrinted.lean",
+  "challenge": "LimitKernels"
+ },
+ {
+  "name": "StripUniversality.Assembly.dz_dbar_diag",
+  "library": "AKMW.Assembly.dz_dbar_diag",
+  "file": "AKMW/Lib/Assembly/PolarizePrinted.lean",
+  "challenge": "LimitKernels"
+ },
+ {
+  "name": "StripUniversality.Processes.exists_orthonormalBasis_pull",
+  "library": "AKMW.Processes.exists_orthonormalBasis_pull",
+  "file": "AKMW/Lib/Processes/FrameBasis.lean",
+  "challenge": "LimitKernels"
+ },
+ {
+  "name": "StripUniversality.Processes.map_gibbs_eq_withDensity",
+  "library": "AKMW.Processes.map_gibbs_eq_withDensity",
+  "file": "AKMW/Lib/Processes/JointDensity.lean",
+  "challenge": "LimitKernels"
+ },
+ {
+  "name": "StripUniversality.Processes.map_gibbs_eq_withDensity_detK",
+  "library": "AKMW.Processes.map_gibbs_eq_withDensity_detK",
+  "file": "AKMW/Lib/Processes/JointDensity.lean",
+  "challenge": "LimitKernels"
+ },
+ {
+  "name": "StripUniversality.Processes.norm_det_pull_sq",
+  "library": "AKMW.Processes.norm_det_pull_sq",
+  "file": "AKMW/Lib/Processes/JointDensity.lean",
+  "challenge": "LimitKernels"
+ },
+ {
+  "name": "StripUniversality.Processes.DensityLimit.exists_janossy_law",
+  "library": "AKMW.Processes.DensityLimit.exists_janossy_law",
+  "file": "AKMW/Lib/Processes/JanossyTV.lean",
+  "challenge": "LimitKernels"
+ },
+ {
+  "name": "StripUniversality.Processes.DensityLimit.existsUnique_process",
+  "library": "AKMW.Processes.DensityLimit.existsUnique_process",
+  "file": "AKMW/Lib/Processes/ConsistentLaws.lean",
+  "challenge": "LimitKernels"
+ }
+]

@@ -1,0 +1,60 @@
+module
+
+public import Mathlib.MeasureTheory.Measure.TotalVariation.Defs
+public import Mathlib.MeasureTheory.Measure.Support
+public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
+public import Mathlib.Analysis.SpecialFunctions.Log.ENNRealLogExp
+public import Mathlib.Analysis.InnerProductSpace.Laplacian
+public import Mathlib.Analysis.Calculus.BumpFunction.Basic
+public import Mathlib.Algebra.Polynomial.Eval.Defs
+public import Mathlib.Analysis.Complex.Basic
+public import TauCeti.Probability.Determinantal.PointProcess
+public import TauCeti.MeasureTheory.Measure.PointMeasure.Topology
+public import TauCeti.MeasureTheory.Measure.PointMeasure.Tuple
+public import TauCeti.MeasureTheory.Measure.PointMeasure.Restrict
+public import TauCeti.MeasureTheory.Measure.PointMeasure.Translate
+public import TauCeti.Topology.JordanCurve.Basic
+public import AKMW.Defs.AsymptoticallyTangent
+public import AKMW.Defs.Branch
+public import AKMW.Defs.ExpWeight
+public import AKMW.Defs.FieldLap
+public import AKMW.Defs.FreeSetting
+public import AKMW.Defs.HasOneBranch
+public import AKMW.Defs.HasTwoBranches
+public import AKMW.Defs.IsClosestAtDepth
+public import AKMW.Defs.Khard
+public import AKMW.Defs.LocalDroplet
+public import AKMW.Defs.LocalLimit
+public import AKMW.Defs.Scale
+import AKMW.Lib.Assembly.Singular
+
+/-!
+# Proof of `AKMW.singular_hard`
+
+The statement is in `AKMW/Frozen`. It is proved here from the lemmas in `AKMW/Lib`.
+-/
+
+open MeasureTheory Filter Topology Set Metric Complex
+open scoped ENNReal ComplexConjugate symmDiff
+
+public section
+
+namespace AKMW.Provider
+
+variable {Q : ℂ → EReal} {σ : Measure ℂ} {D : Set ℂ} {p : ℂ}
+
+/-- T1b (218-241, 243-255), hard confinement under the arcs hypothesis. -/
+theorem singular_hard (hset : FreeSetting Q σ D ∨ LocalDroplet Q σ D)
+    (hp : p ∈ frontier D) (hc : 0 < fieldLap Q p)
+    {τ : ℂ} {fm fp : ℝ → ℝ} {y₀ : ℝ}
+    (hB : HasOneBranch D p τ fm fp y₀ ∨ HasTwoBranches D p τ fm fp y₀)
+    {T : ℝ} (hT : 0 < T) {r : ℝ} (hr : 0 < r) {a : ℕ → ℂ}
+    (ha : ∀ᶠ N in atTop, IsClosestAtDepth (branch p τ fm fp y₀ ∩ closedBall p r) D p
+      (T * scale (fieldLap Q p) N) (a N)) {θ : ℕ → ℝ} (hθ : AsymptoticallyTangent θ τ) :
+    LocalLimit id (fun N ↦ D.indicator (expWeight Q N)) a (fun N ↦ scale (fieldLap Q p) N) θ (Khard T)
+      {z | |z.re| ≠ T} :=
+  AKMW.Assembly.singular_hard hset hp hc hB hT hr ha hθ
+
+end AKMW.Provider
+
+end

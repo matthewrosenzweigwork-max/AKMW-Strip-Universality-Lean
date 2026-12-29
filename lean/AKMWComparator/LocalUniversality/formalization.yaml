@@ -1,0 +1,516 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Local area universality for planar Coulomb gases with arbitrary confinement"
+  description: >-
+    A Lean 4 formalization, with Mathlib and Tau Ceti, of Theorem 2.1 of the paper "Strip universality at cusps
+    and double points of planar Coulomb gases" by M. Rosenzweig and of the lemmas of its proof. The paper
+    studies the two-dimensional Coulomb gas at inverse temperature two, a determinantal point process in the
+    plane with an external potential, near a boundary point of the droplet that the particles fill. If the
+    rescaled droplets converge locally in area to a strip over a closed interval I, and the strength of the
+    confinement converges to a value lambda between zero and infinity (included), then the rescaled processes
+    converge to a determinantal process whose kernel depends only on I and lambda. On bounded sets the
+    convergence is in total variation. The configuration contains the main steps: the regularity of the
+    equilibrium problem and the convergence of the rescaled potentials, a compactness theorem for rescaled
+    polynomials, a Paley-Wiener description of the limiting spaces of entire functions, Hoermander's estimate
+    for the inhomogeneous Cauchy-Riemann equation, weighted polynomial approximation, and the passage from
+    kernels to point processes.
+  authors:
+    - "Matthew Rosenzweig"
+  responsible_maintainers:
+    - "Matthew Rosenzweig"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.PR", "math.CV", "math-ph"]
+  msc2020: ["60B20", "60G55", "31A15", "30H20"]
+
+sources:
+  - title: "Strip universality at cusps and double points of planar Coulomb gases"
+    authors:
+      - "Matthew Rosenzweig"
+    type: "paper"
+    location: "Hexagon 2612.10541, version 1; paper/pdf/2612.10541v1.pdf and paper/tex/AKMW_Hexagon.tex in this repository"
+    relationship: "formalizes"
+    note: >-
+      Line numbers refer to paper/tex/AKMW_Final.tex, the text that was formalized. It has the same mathematical
+      text as the published version, see paper/README.md. The title page says that the author directed the work and
+      that OpenAI's Astra-6.3 wrote the paper. The differences between the formal statements and proofs and the
+      printed ones are listed in docs/ERRATA-AND-DEVIATIONS.md.
+    license: "HEX NOAI 1.0 on Hexagon (https://hexagonmath.org/licenses/nonexclusive-distrib-no-ai-training/1.0/), with an additional permission for the Palomar registry, see paper/README.md; not covered by the Apache-2.0 license of the code (proposed, not in force)"
+    author_endorsement: "participated"
+  - title: "Scaling limits of random normal matrix processes at singular boundary points"
+    authors:
+      - "Yacin Ameur"
+      - "Nam-Gyu Kang"
+      - "Nikolai Makarov"
+      - "Aron Wennman"
+    type: "paper"
+    location: "arXiv:1510.08723v3 (J. Funct. Anal. 278 (2020), 108340)"
+    relationship: "background"
+    note: >-
+      Context only: Theorem 1.1 of the formalized paper, which is in another configuration, proves conjectures
+      stated in this paper. Nothing from it is used here, and its authors were not involved.
+    license: "not included in this repository"
+
+status:
+  scope: >-
+    Complete for the 41 theorems of this configuration: 38 main theorems and three further assertions from the
+    proofs of Lemma 3.2 and Proposition 3.3. The count refers to the library and the Solution; in the Challenge
+    every proof is replaced by `sorry` on purpose.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "AKMW.local_area_universality"
+      file: "lean/AKMW/Frozen/LocalAreaUniversality.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LocalUniversality/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.local_area_universality_along"
+      file: "lean/AKMW/Frozen/LocalAreaUniversalityAlong.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LocalUniversality/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.hard_locally_uniform"
+      file: "lean/AKMW/Frozen/HardLocallyUniform.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LocalUniversality/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.density_near_boundary"
+      file: "lean/AKMW/Frozen/DensityNearBoundary.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LocalUniversality/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.density_near_point"
+      file: "lean/AKMW/Frozen/DensityNearPoint.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LocalUniversality/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.limit_potential"
+      file: "lean/AKMW/Frozen/LimitPotential.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LocalUniversality/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.polynomial_growth"
+      file: "lean/AKMW/Frozen/PolynomialGrowth.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LocalUniversality/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.transform_isometry"
+      file: "lean/AKMW/Frozen/TransformIsometry.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LocalUniversality/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.exists_transform_eq"
+      file: "lean/AKMW/Frozen/ExistsTransformEq.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LocalUniversality/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.Lker_reproducing"
+      file: "lean/AKMW/Frozen/LkerReproducing.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LocalUniversality/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.hormander"
+      file: "lean/AKMW/Frozen/Hormander.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LocalUniversality/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.weighted_approximation"
+      file: "lean/AKMW/Frozen/WeightedApproximation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LocalUniversality/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.density_interior"
+      file: "lean/AKMW/Frozen/DensityInterior.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LocalUniversality/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.existsUnique_equilibrium"
+      file: "lean/AKMW/Frozen/ExistsUniqueEquilibrium.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LocalUniversality/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.variational"
+      file: "lean/AKMW/Frozen/Variational.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LocalUniversality/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.partition_zero"
+      file: "lean/AKMW/Frozen/PartitionZero.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LocalUniversality/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.weight_zero_asymp"
+      file: "lean/AKMW/Frozen/WeightZeroAsymp.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LocalUniversality/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.hatQ_bounds"
+      file: "lean/AKMW/Frozen/HatQBounds.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LocalUniversality/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.partition_finite"
+      file: "lean/AKMW/Frozen/PartitionFinite.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LocalUniversality/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.VN_tendsto"
+      file: "lean/AKMW/Frozen/VNTendsto.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LocalUniversality/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.pull_isometry"
+      file: "lean/AKMW/Frozen/PullIsometry.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LocalUniversality/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.evaluation_bounded"
+      file: "lean/AKMW/Frozen/EvaluationBounded.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LocalUniversality/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.core_dense"
+      file: "lean/AKMW/Frozen/CoreDense.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LocalUniversality/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.kernel_convergence"
+      file: "lean/AKMW/Frozen/KernelConvergence.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LocalUniversality/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.kPoint_eq_det"
+      file: "lean/AKMW/Frozen/KPointEqDet.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LocalUniversality/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.kPoint_density"
+      file: "lean/AKMW/Frozen/KPointDensity.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LocalUniversality/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.Kker_projection"
+      file: "lean/AKMW/Frozen/KkerProjection.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LocalUniversality/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.energy_parts_finite"
+      file: "lean/AKMW/Frozen/EnergyPartsFinite.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LocalUniversality/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.energy_parts_finite_local"
+      file: "lean/AKMW/Frozen/EnergyPartsFiniteLocal.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LocalUniversality/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.uniform_W2q"
+      file: "lean/AKMW/Frozen/UniformW2q.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LocalUniversality/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.dirichlet_local"
+      file: "lean/AKMW/Frozen/DirichletLocal.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LocalUniversality/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.dirichlet_free"
+      file: "lean/AKMW/Frozen/DirichletFree.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LocalUniversality/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.partial_fourier"
+      file: "lean/AKMW/Frozen/PartialFourier.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LocalUniversality/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.laplace_functional_tendsto"
+      file: "lean/AKMW/Frozen/LaplaceFunctionalTendsto.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LocalUniversality/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.eJ_bounds"
+      file: "lean/AKMW/Frozen/EJBounds.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LocalUniversality/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.weight_one"
+      file: "lean/AKMW/Frozen/WeightOne.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LocalUniversality/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.process_unique"
+      file: "lean/AKMW/Frozen/ProcessUnique.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LocalUniversality/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.borelSpace_pointMeasure"
+      file: "lean/AKMW/Frozen/BorelSpacePointMeasure.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LocalUniversality/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.Limit.subsequence_along"
+      file: "lean/AKMW/Lib/Limit/Compactness.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LocalUniversality/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.Limit.infinite_confinement_along"
+      file: "lean/AKMW/Lib/Limit/Confinement.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LocalUniversality/comparator.json"
+      literature_dependencies: []
+    - declaration: "AKMW.Limit.tendsto_local_mass_along"
+      file: "lean/AKMW/Lib/Limit/LocalMass.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/AKMWComparator/LocalUniversality/comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "claude-opus-5-6"
+      framework: "Claude Code, directed by Matthew Rosenzweig."
+      tool_setup: >-
+        Lean 4.37.0, Tau Ceti v4.37.0 and the Mathlib revision which it uses. The statements of the 89 main
+        theorems and their definitions were compared with the paper by agents that had not written them, and
+        approved by the author before the proofs were written. This holds for 38 theorems of this configuration.
+        The three further ones were compared with the paper by agents, but not approved one by one by the
+        author.
+      cost:
+        spend_usd: "not separately tracked (subscription-based usage)"
+        hardware: "one shared Linux machine with 6 cores and 31 GB of memory"
+  notes: >-
+    The Lean code and the documentation were written by the listed model. The paper was written by OpenAI's
+    Astra-6.3 under the direction of the author, as its title page says. Every proof is checked by the Lean
+    kernel.
+
+fidelity:
+  divergences: >-
+    See docs/ERRATA-AND-DEVIATIONS.md. No numbered result of the paper was changed or weakened. One sentence of
+    the text (lines 893-894) is formalized in the reading that the author has clarified. The k-point functions
+    are explicit integrals, defined at every point; that they are the densities of the factorial moment measures
+    is a theorem. Some proofs take another route than the paper.
+
+review:
+  status: "ai-reviewed"
+  notes: >-
+    The statements were compared with the paper by AI agents that had not written them. This is not external peer
+    review.
+
+alignment:
+  namespace: "AKMW"
+  correspondence_table: "docs/COVERAGE.md"
+  statements:
+    - source: "Theorem 2.1, lines 501-522"
+      lean: "AKMW.local_area_universality"
+      module: "AKMW.Frozen.LocalAreaUniversality"
+      status: "proved"
+    - source: "after Theorem 2.1, line 524"
+      lean: "AKMW.local_area_universality_along"
+      module: "AKMW.Frozen.LocalAreaUniversalityAlong"
+      status: "proved"
+    - source: "after Theorem 2.1; end of Section 4, lines 524-530, 1636-1641"
+      lean: "AKMW.hard_locally_uniform"
+      module: "AKMW.Frozen.HardLocallyUniform"
+      status: "proved"
+    - source: "Lemma 3.1, lines 904-910"
+      lean: "AKMW.density_near_boundary"
+      module: "AKMW.Frozen.DensityNearBoundary"
+      status: "proved"
+    - source: "Lemma 3.1, lines 911-913"
+      lean: "AKMW.density_near_point"
+      module: "AKMW.Frozen.DensityNearPoint"
+      status: "proved"
+    - source: "Lemma 3.2, lines 972-981"
+      lean: "AKMW.limit_potential"
+      module: "AKMW.Frozen.LimitPotential"
+      status: "proved"
+    - source: "Proposition 3.3, lines 1089-1104"
+      lean: "AKMW.polynomial_growth"
+      module: "AKMW.Frozen.PolynomialGrowth"
+      status: "proved"
+    - source: "Lemma 3.4, line 1258"
+      lean: "AKMW.transform_isometry"
+      module: "AKMW.Frozen.TransformIsometry"
+      status: "proved"
+    - source: "Lemma 3.4, lines 1259-1260"
+      lean: "AKMW.exists_transform_eq"
+      module: "AKMW.Frozen.ExistsTransformEq"
+      status: "proved"
+    - source: "Lemma 3.4, (3.33), lines 1261-1265"
+      lean: "AKMW.Lker_reproducing"
+      module: "AKMW.Frozen.LkerReproducing"
+      status: "proved"
+    - source: "Lemma 4.1, lines 1386-1394"
+      lean: "AKMW.hormander"
+      module: "AKMW.Frozen.Hormander"
+      status: "proved"
+    - source: "Lemma 4.2, lines 1434-1448"
+      lean: "AKMW.weighted_approximation"
+      module: "AKMW.Frozen.WeightedApproximation"
+      status: "proved"
+    - source: "Introduction, lines 91-92"
+      lean: "AKMW.density_interior"
+      module: "AKMW.Frozen.DensityInterior"
+      status: "proved"
+    - source: "Section 1.2, lines 195-200"
+      lean: "AKMW.existsUnique_equilibrium"
+      module: "AKMW.Frozen.ExistsUniqueEquilibrium"
+      status: "proved"
+    - source: "Section 2.1; (3.1), (3.3), lines 451-452, 863-886"
+      lean: "AKMW.variational"
+      module: "AKMW.Frozen.Variational"
+      status: "proved"
+    - source: "Section 2.1, lines 471-478"
+      lean: "AKMW.partition_zero"
+      module: "AKMW.Frozen.PartitionZero"
+      status: "proved"
+    - source: "Section 2.1, lines 474-478"
+      lean: "AKMW.weight_zero_asymp"
+      module: "AKMW.Frozen.WeightZeroAsymp"
+      status: "proved"
+    - source: "Section 3.1, lines 888-894"
+      lean: "AKMW.hatQ_bounds"
+      module: "AKMW.Frozen.HatQBounds"
+      status: "proved"
+    - source: "Section 3.1, lines 896-902"
+      lean: "AKMW.partition_finite"
+      module: "AKMW.Frozen.PartitionFinite"
+      status: "proved"
+    - source: "Section 3.1, (3.7), (3.8), lines 958-970"
+      lean: "AKMW.VN_tendsto"
+      module: "AKMW.Frozen.VNTendsto"
+      status: "proved"
+    - source: "Section 3.2, (3.19), lines 1081-1087"
+      lean: "AKMW.pull_isometry"
+      module: "AKMW.Frozen.PullIsometry"
+      status: "proved"
+    - source: "Section 3.3, lines 1247-1251"
+      lean: "AKMW.evaluation_bounded"
+      module: "AKMW.Frozen.EvaluationBounded"
+      status: "proved"
+    - source: "Section 3.3, (3.41), (3.42), lines 1337-1351"
+      lean: "AKMW.core_dense"
+      module: "AKMW.Frozen.CoreDense"
+      status: "proved"
+    - source: "Section 4.2, (4.18), lines 1548-1604"
+      lean: "AKMW.kernel_convergence"
+      module: "AKMW.Frozen.KernelConvergence"
+      status: "proved"
+    - source: "Section 4.3, (4.22), lines 1613-1633"
+      lean: "AKMW.kPoint_eq_det"
+      module: "AKMW.Frozen.KPointEqDet"
+      status: "proved"
+    - source: "Section 4.3, lines 1607-1612"
+      lean: "AKMW.kPoint_density"
+      module: "AKMW.Frozen.KPointDensity"
+      status: "proved"
+    - source: "Section 4.3, lines 1642-1644"
+      lean: "AKMW.Kker_projection"
+      module: "AKMW.Frozen.KkerProjection"
+      status: "proved"
+    - source: "not a statement of the paper"
+      lean: "AKMW.energy_parts_finite"
+      module: "AKMW.Frozen.EnergyPartsFinite"
+      status: "proved"
+    - source: "not a statement of the paper"
+      lean: "AKMW.energy_parts_finite_local"
+      module: "AKMW.Frozen.EnergyPartsFiniteLocal"
+      status: "proved"
+    - source: "proof of Lemma 3.2, lines 985-987, 1028-1034"
+      lean: "AKMW.uniform_W2q"
+      module: "AKMW.Frozen.UniformW2q"
+      status: "proved"
+    - source: "proof of Proposition 3.3, lines 1112-1176"
+      lean: "AKMW.dirichlet_local"
+      module: "AKMW.Frozen.DirichletLocal"
+      status: "proved"
+    - source: "proof of Proposition 3.3, lines 1112-1181"
+      lean: "AKMW.dirichlet_free"
+      module: "AKMW.Frozen.DirichletFree"
+      status: "proved"
+    - source: "proof of Lemma 3.4, (3.37), lines 1287-1299"
+      lean: "AKMW.partial_fourier"
+      module: "AKMW.Frozen.PartialFourier"
+      status: "proved"
+    - source: "end of Section 4, lines 1684-1688"
+      lean: "AKMW.laplace_functional_tendsto"
+      module: "AKMW.Frozen.LaplaceFunctionalTendsto"
+      status: "proved"
+    - source: "Section 2.2, (2.11), lines 491-499"
+      lean: "AKMW.eJ_bounds"
+      module: "AKMW.Frozen.EJBounds"
+      status: "proved"
+    - source: "Section 2.1, lines 466-467"
+      lean: "AKMW.weight_one"
+      module: "AKMW.Frozen.WeightOne"
+      status: "proved"
+    - source: "Section 4.3, lines 1676-1688"
+      lean: "AKMW.process_unique"
+      module: "AKMW.Frozen.ProcessUnique"
+      status: "proved"
+    - source: "not a statement of the paper"
+      lean: "AKMW.borelSpace_pointMeasure"
+      module: "AKMW.Frozen.BorelSpacePointMeasure"
+      status: "proved"
+    - source: "text and proofs, lines 1035-1042"
+      lean: "AKMW.Limit.subsequence_along"
+      module: "AKMW.Lib.Limit.Compactness"
+      status: "proved"
+    - source: "text and proofs, lines 1060-1070"
+      lean: "AKMW.Limit.infinite_confinement_along"
+      module: "AKMW.Lib.Limit.Confinement"
+      status: "proved"
+    - source: "text and proofs, lines 1223-1228"
+      lean: "AKMW.Limit.tendsto_local_mass_along"
+      module: "AKMW.Lib.Limit.LocalMass"
+      status: "proved"
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib and Tau Ceti.

@@ -1,0 +1,64 @@
+name: Palomar preflight
+
+# Runs the verifier of the Palomar registry (the reusable workflow of PalomarSubmission, mode `full`)
+# on a commit of this repository, once for each comparator configuration. It submits nothing. The
+# reference of the workflow and `pipeline_commit` are the same pinned commit.
+"on":
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: Full 40-character commit of this repository to verify
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  universality:
+    name: Universality
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ inputs.commit }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: akmwunivers1
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"lean/AKMWComparator/Universality/comparator.json","project_path":"lean","formalization_metadata_path":"lean/AKMWComparator/Universality/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+
+  local-universality:
+    name: LocalUniversality
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ inputs.commit }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: akmwlocalun1
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"lean/AKMWComparator/LocalUniversality/comparator.json","project_path":"lean","formalization_metadata_path":"lean/AKMWComparator/LocalUniversality/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+
+  singular-geometry:
+    name: SingularGeometry
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ inputs.commit }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: akmwsingeom1
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"lean/AKMWComparator/SingularGeometry/comparator.json","project_path":"lean","formalization_metadata_path":"lean/AKMWComparator/SingularGeometry/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+
+  limit-kernels:
+    name: LimitKernels
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ inputs.commit }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: akmwlimkern1
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"lean/AKMWComparator/LimitKernels/comparator.json","project_path":"lean","formalization_metadata_path":"lean/AKMWComparator/LimitKernels/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
