@@ -30,8 +30,6 @@ One sentence, the same in both files, was clarified by the author (lines 893-894
 
 ## License
 
-**Proposed text, not in force.** This private draft grants no rights. The license below takes effect only when the author approves it and this notice is removed.
-
 Copyright 2026 Matthew Rosenzweig. The three files (two TeX files and the PDF) are not covered by the Apache License 2.0 of the rest of this repository. On Hexagon the article carries the license [HEX NOAI 1.0](https://hexagonmath.org/licenses/nonexclusive-distrib-no-ai-training/1.0/), which grants hexagonmath.org a perpetual, non-exclusive right to distribute it and grants nobody permission to train or fine-tune AI models on it.
 
 In addition, the author grants the [Palomar registry](https://submit.palomar-registry.org) a perpetual, non-exclusive permission to reproduce and publicly redistribute the three files, verbatim and for noncommercial purposes, as part of the permanent public copies of this repository and its history in PalomarArchive, and to process them with its automated reviewer for verification and registration. This permission does not include training or fine-tuning of AI models. All other rights are reserved.

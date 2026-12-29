@@ -84,8 +84,6 @@ The title page of the paper says that the author directed the work and that Open
 
 ## License
 
-**Proposed text, not in force.** This private draft grants no rights. The license below takes effect only when the author approves it and this notice is removed.
-
 Copyright 2026 Matthew Rosenzweig. The Lean code, the scripts and the documentation are licensed under the [Apache License 2.0](LICENSE). The two TeX files and the PDF in [`paper`](paper) are not covered by it. Their license on Hexagon is [HEX NOAI 1.0](https://hexagonmath.org/licenses/nonexclusive-distrib-no-ai-training/1.0/). This license and an additional permission for the Palomar registry are described in [`paper/README.md`](paper/README.md). Neither permits the training of AI models.
 
 The project contains no code from other projects. It depends on Tau Ceti and Mathlib and on the packages which they use (Batteries, Aesop, Qq, ProofWidgets, Plausible, ImportGraph, LeanSearchClient), all under the Apache License 2.0, and on lean4-cli (MIT). They are downloaded by the build and not contained in this repository.
